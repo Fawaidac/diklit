@@ -31,6 +31,32 @@
             if (e.key === 'Escape') closeAllDropdowns();
         });
 
+        // Theme toggle (Light / Dark mode)
+        const btnTheme = document.getElementById('btn-toggle-theme');
+        const iconTheme = document.getElementById('icon-theme');
+
+        function syncThemeButton() {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (iconTheme) iconTheme.textContent = isDark ? 'light_mode' : 'dark_mode';
+            if (btnTheme) {
+                btnTheme.setAttribute('aria-pressed', String(isDark));
+                btnTheme.setAttribute('aria-label', isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
+            }
+        }
+
+        syncThemeButton();
+
+        if (btnTheme) {
+            btnTheme.addEventListener('click', function () {
+                const nextDark = !document.documentElement.classList.contains('dark');
+                document.documentElement.classList.toggle('dark', nextDark);
+                try {
+                    localStorage.setItem('diklit_theme', nextDark ? 'dark' : 'light');
+                } catch (e) {}
+                syncThemeButton();
+            });
+        }
+
         // Revenue visibility & period toggle
         const btnToggle = document.getElementById('btn-toggle-visibility');
         const iconVis = document.getElementById('icon-visibility');

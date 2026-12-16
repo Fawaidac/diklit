@@ -60,7 +60,7 @@
         <svg viewBox="0 0 240 240" class="w-64 h-64 sm:w-72 sm:h-72 -rotate-90" role="img"
             aria-label="Rincian pendapatan: Pelatihan 43%, Pendidikan 25%, Magang 18%, Penelitian 13%">
             <!-- Track -->
-            <circle cx="120" cy="120" r="96" fill="none" stroke="#ECF5F7" stroke-width="22"></circle>
+            <circle cx="120" cy="120" r="96" fill="none" stroke="rgb(var(--color-surface-low))" stroke-width="22"></circle>
             <!-- Pelatihan: 642.5 / 1482.5 = 43.3% -->
             <circle cx="120" cy="120" r="96" fill="none" stroke="#F37F94" stroke-width="22"
                 stroke-linecap="round" stroke-dasharray="254 603.2" stroke-dashoffset="0"
@@ -74,7 +74,7 @@
                 stroke-linecap="round" stroke-dasharray="104 603.2" stroke-dashoffset="-412"
                 class="animate-donut-arc" style="--dash-target: 104; --dash-circ: 603.2; animation-delay: 380ms;"></circle>
             <!-- Penelitian: 198.0 / 1482.5 = 13.4% -->
-            <circle cx="120" cy="120" r="96" fill="none" stroke="#887274" stroke-width="22"
+            <circle cx="120" cy="120" r="96" fill="none" stroke="rgb(var(--color-outline))" stroke-width="22"
                 stroke-linecap="round" stroke-dasharray="74 603.2" stroke-dashoffset="-523"
                 class="animate-donut-arc" style="--dash-target: 74; --dash-circ: 603.2; animation-delay: 460ms;"></circle>
         </svg>

@@ -15,5 +15,7 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertSee('btn-toggle-theme');
+        $response->assertSee('diklit_theme');
     }
 }

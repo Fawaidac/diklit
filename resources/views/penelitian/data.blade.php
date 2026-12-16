@@ -107,9 +107,9 @@
 
             function getStatusBadge(status) {
                 switch (status) {
-                    case 'Terverifikasi': return 'bg-emerald-50 text-emerald-700';
-                    case 'Menunggu': return 'bg-amber-50 text-amber-700';
-                    case 'Selesai': return 'bg-sky-50 text-sky-700';
+                    case 'Terverifikasi': return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300';
+                    case 'Menunggu': return 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300';
+                    case 'Selesai': return 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300';
                     case 'Ditolak': return 'bg-brand-pink-soft text-light-primary';
                     default: return 'bg-light-background text-light-on-surface-variant';
                 }
@@ -126,9 +126,9 @@
             }
 
             function getSatisfactionMeta(score) {
-                if (Number(score) === 3) return { label: '3 · Sangat Puas', badgeClass: 'bg-emerald-50 text-emerald-700' };
-                if (Number(score) === 2) return { label: '2 · Puas', badgeClass: 'bg-sky-50 text-sky-700' };
-                return { label: '1 · Kurang Puas', badgeClass: 'bg-amber-50 text-amber-700' };
+                if (Number(score) === 3) return { label: '3 · Sangat Puas', badgeClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' };
+                if (Number(score) === 2) return { label: '2 · Puas', badgeClass: 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300' };
+                return { label: '1 · Kurang Puas', badgeClass: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300' };
             }
 
             function applyFilters() {

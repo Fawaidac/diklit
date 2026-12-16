@@ -3,16 +3,90 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title', 'Diklit — RSD dr. Soebandi Jember')</title>
 
+<script>
+    (function () {
+        try {
+            const saved = localStorage.getItem('diklit_theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        } catch (e) {}
+    })();
+</script>
+
 @include('partials.tailwind-config')
 
 <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap"
     rel="stylesheet">
 <link
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
     rel="stylesheet">
 
 <style>
+    :root {
+        color-scheme: light;
+        --color-brand-pink: 243 127 148;
+        --color-brand-pink-soft: 255 236 238;
+        --color-brand-pink-tint: 255 217 221;
+        --color-primary: 159 61 82;
+        --color-primary-container: 243 127 148;
+        --color-on-primary-container: 109 23 46;
+        --color-secondary: 87 96 98;
+        --color-secondary-container: 219 228 230;
+        --color-on-secondary-container: 93 102 104;
+        --color-tertiary: 0 109 58;
+        --color-error: 186 26 26;
+        --color-error-container: 255 218 214;
+        --color-on-error-container: 147 0 10;
+        --color-background: 249 249 249;
+        --color-surface-low: 236 245 247;
+        --color-surface: 231 239 241;
+        --color-surface-high: 225 234 236;
+        --color-surface-lowest: 255 255 255;
+        --color-on-surface: 21 29 31;
+        --color-on-surface-variant: 85 66 68;
+        --color-outline: 136 114 116;
+        --color-outline-variant: 219 192 195;
+        --color-inverse-surface: 41 50 52;
+        --color-inverse-on-surface: 233 242 244;
+        --hatched-pink-bg: #FFECEE;
+        --shadow-card: 0 2px 14px -2px rgba(159, 61, 82, 0.06), 0 1px 3px rgba(159, 61, 82, 0.03);
+        --shadow-card-hover: 0 10px 26px -6px rgba(159, 61, 82, 0.11), 0 2px 8px rgba(159, 61, 82, 0.04);
+    }
+
+    html.dark {
+        color-scheme: dark;
+        --color-brand-pink: 243 127 148;
+        --color-brand-pink-soft: 56 29 37;
+        --color-brand-pink-tint: 84 41 53;
+        --color-primary: 255 178 189;
+        --color-primary-container: 243 127 148;
+        --color-on-primary-container: 255 196 205;
+        --color-secondary: 191 200 202;
+        --color-secondary-container: 52 58 63;
+        --color-on-secondary-container: 198 205 207;
+        --color-tertiary: 116 219 150;
+        --color-error: 255 138 128;
+        --color-error-container: 74 24 28;
+        --color-on-error-container: 255 180 171;
+        --color-background: 15 18 20;
+        --color-surface-low: 31 36 40;
+        --color-surface: 26 31 34;
+        --color-surface-high: 42 48 53;
+        --color-surface-lowest: 24 28 31;
+        --color-on-surface: 237 240 242;
+        --color-on-surface-variant: 170 164 168;
+        --color-outline: 125 120 124;
+        --color-outline-variant: 54 58 64;
+        --color-inverse-surface: 237 240 242;
+        --color-inverse-on-surface: 24 28 31;
+        --hatched-pink-bg: #381D25;
+        --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+        --shadow-card-hover: 0 12px 28px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(243, 127, 148, 0.22);
+    }
+
     .material-symbols-outlined,
     .material-symbols-rounded,
     .material-symbols-sharp,
@@ -36,8 +110,8 @@
         background-image: repeating-linear-gradient(-45deg,
                 #F37F94,
                 #F37F94 4px,
-                #FFECEE 4px,
-                #FFECEE 7px);
+                var(--hatched-pink-bg) 4px,
+                var(--hatched-pink-bg) 7px);
     }
 
     .bar-hatched-neutral {

@@ -151,13 +151,13 @@
                         return {
                             label: 'Opsi / Pilihan',
                             icon: 'checklist',
-                            badgeClass: 'bg-amber-50 text-amber-700',
+                            badgeClass: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
                         };
                     case 'file':
                         return {
                             label: 'Upload File',
                             icon: 'upload_file',
-                            badgeClass: 'bg-emerald-50 text-emerald-700',
+                            badgeClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
                         };
                     default:
                         return {
@@ -247,7 +247,7 @@
                                         '<button type="button" data-action="toggle-required" data-index="' + index + '" title="Klik untuk ubah status wajib"' +
                                             ' class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm transition-colors ' +
                                             (q.required
-                                                ? 'bg-rose-50 text-rose-700'
+                                                ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'
                                                 : 'bg-light-surface-container-lowest text-light-on-surface-variant') + '">' +
                                             (q.required ? 'Wajib' : 'Opsional') +
                                         '</button>' +
