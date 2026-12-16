@@ -1,3 +1,7 @@
+@php
+    $isAdmin = auth()->user()?->isAdmin() ?? false;
+@endphp
+
 <!-- Bottom 2x2 Program Stats Cards -->
 <section aria-label="Statistik Program Diklat" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
     <!-- Row 1, Col 1: Pendidikan -->
@@ -52,7 +56,7 @@
         subtitle="Riset klinik, etik &amp; publikasi aktif"
         icon="science"
         detail-label="Detail penelitian"
-        :detail-url="route('penelitian.data')"
+        :detail-url="$isAdmin ? route('penelitian.data') : null"
         progress-label="Lolos kaji etik (KEPK)"
         progress-summary="63% · 24 aktif · 14 selesai"
     >
@@ -100,7 +104,7 @@
         subtitle="Workshop kompetensi &amp; sertifikasi SDM"
         icon="model_training"
         detail-label="Detail pelatihan"
-        :detail-url="route('pelatihan.data')"
+        :detail-url="$isAdmin ? route('pelatihan.data') : null"
         progress-label="Realisasi kurikulum tahunan"
         progress-summary="86% · BTCLS, K3RS &amp; Mutu"
     >
@@ -149,7 +153,7 @@
         subtitle="Peserta praktik kerja &amp; orientasi unit"
         icon="work_outline"
         detail-label="Detail magang"
-        :detail-url="route('magang.data')"
+        :detail-url="$isAdmin ? route('magang.data') : null"
         progress-label="Okupansi kuota magang"
         progress-summary="88% · Periode Des 2026"
     >

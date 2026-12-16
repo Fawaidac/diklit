@@ -28,7 +28,7 @@
     @php
         $currentUser = auth()->user();
         $displayName = $currentUser?->name ?? 'Achmad Fawaid';
-        $displayRole = $currentUser?->role ?? 'PDE';
+        $displayRole = $currentUser?->roleLabel() ?? 'Admin';
     @endphp
 
     <div class="relative" data-dropdown-group="">

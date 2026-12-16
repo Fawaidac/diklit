@@ -64,6 +64,7 @@
 
     $isDashboard = request()->routeIs('dashboard');
     $isReport = request()->routeIs('report.*');
+    $isAdmin = auth()->user()?->isAdmin() ?? false;
 
     $activeTabClasses = 'bg-light-primary-container text-white shadow-card';
     $inactiveTabClasses = 'bg-light-surface-container-lowest text-light-on-surface-variant shadow-card hover:bg-brand-pink-soft hover:text-light-primary';
@@ -81,15 +82,17 @@
                 <span data-design-text-token="label-lg">Dashboard</span>
             </a>
 
-            @foreach ($dropdownMenus as $menu)
-                <x-nav-dropdown
-                    :id="$menu['id']"
-                    :label="$menu['label']"
-                    :icon="$menu['icon']"
-                    :items="$menu['items']"
-                    :active="$menu['active']"
-                />
-            @endforeach
+            @if ($isAdmin)
+                @foreach ($dropdownMenus as $menu)
+                    <x-nav-dropdown
+                        :id="$menu['id']"
+                        :label="$menu['label']"
+                        :icon="$menu['icon']"
+                        :items="$menu['items']"
+                        :active="$menu['active']"
+                    />
+                @endforeach
+            @endif
 
             <!-- <a href="#report" role="tab" id="nav-report"
                 aria-selected="{{ $isReport ? 'true' : 'false' }}"

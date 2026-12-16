@@ -2,13 +2,19 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PelatihanTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_pelatihan_pendaftaran_page_loads_successfully(): void
     {
-        $response = $this->get(route('pelatihan.pendaftaran'));
+        $admin = User::factory()->create();
+
+        $response = $this->actingAs($admin)->get(route('pelatihan.pendaftaran'));
 
         $response->assertStatus(200);
         $response->assertSee('Pendaftaran Pelatihan');
@@ -21,7 +27,9 @@ class PelatihanTest extends TestCase
 
     public function test_pelatihan_data_page_loads_successfully(): void
     {
-        $response = $this->get(route('pelatihan.data'));
+        $admin = User::factory()->create();
+
+        $response = $this->actingAs($admin)->get(route('pelatihan.data'));
 
         $response->assertStatus(200);
         $response->assertSee('Data Pelatihan');
@@ -32,7 +40,9 @@ class PelatihanTest extends TestCase
 
     public function test_magang_pages_load_successfully(): void
     {
-        $pendaftaran = $this->get(route('magang.pendaftaran'));
+        $admin = User::factory()->create();
+
+        $pendaftaran = $this->actingAs($admin)->get(route('magang.pendaftaran'));
         $pendaftaran->assertStatus(200);
         $pendaftaran->assertSee('Pendaftaran Magang');
         $pendaftaran->assertSee('Asal Instansi');
@@ -41,7 +51,7 @@ class PelatihanTest extends TestCase
         $pendaftaran->assertSee('Tanggal Magang');
         $pendaftaran->assertSee('Lama Magang');
 
-        $data = $this->get(route('magang.data'));
+        $data = $this->actingAs($admin)->get(route('magang.data'));
         $data->assertStatus(200);
         $data->assertSee('Data Magang');
         $data->assertSee('Aulia Rahman Hakim');
@@ -50,14 +60,16 @@ class PelatihanTest extends TestCase
 
     public function test_penelitian_pages_load_successfully(): void
     {
-        $pendaftaran = $this->get(route('penelitian.pendaftaran'));
+        $admin = User::factory()->create();
+
+        $pendaftaran = $this->actingAs($admin)->get(route('penelitian.pendaftaran'));
         $pendaftaran->assertStatus(200);
         $pendaftaran->assertSee('Pendaftaran Penelitian');
         $pendaftaran->assertSee('Asal Institusi Peneliti');
         $pendaftaran->assertSee('Judul Penelitian');
         $pendaftaran->assertSee('Follow Media Sosial RSD dr. Soebandi Jember');
 
-        $data = $this->get(route('penelitian.data'));
+        $data = $this->actingAs($admin)->get(route('penelitian.data'));
         $data->assertStatus(200);
         $data->assertSee('Data Penelitian');
         $data->assertSee('dr. Siti Rahmawati');

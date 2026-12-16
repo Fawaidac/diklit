@@ -2,10 +2,9 @@
 <header class="animate-enter-header relative z-30 flex flex-wrap items-center justify-between gap-gutter-md">
     <!-- Brand -->
     <a href="{{ route('dashboard') }}" class="flex items-center gap-gutter-sm">
-        <div
-            class="w-10 h-10 rounded-full bg-light-primary-container text-white flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-title-lg"
-                style="font-variation-settings: 'FILL' 1;">bolt</span>
+        <div class="w-10 h-10 rounded-xl bg-white p-1 shadow-card flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="{{ asset('newsoebandi.png') }}" alt="Logo RSD dr. Soebandi"
+                class="w-full h-full object-contain">
         </div>
         <div class="flex flex-col">
             <span data-design-text-token="title-md"

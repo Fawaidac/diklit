@@ -51,6 +51,10 @@
         <span id="builder-toast-text">Susunan pertanyaan berhasil disimpan.</span>
     </div>
 
+    @hasSection('before-builder')
+        @yield('before-builder')
+    @endif
+
     <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         @include('partials.form-builder.builder')
         @include('partials.form-builder.preview')
@@ -64,6 +68,8 @@
         (function () {
             const STORAGE_KEY = @json($storageKey);
             const DEFAULT_QUESTIONS = @json($questions);
+            const SYNC_URL = @json($syncUrl ?? null);
+            const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 
             let questions = loadQuestions();
             let editingIndex = null;
@@ -111,7 +117,15 @@
                     const saved = localStorage.getItem(STORAGE_KEY);
                     if (saved) {
                         const parsed = JSON.parse(saved);
-                        if (Array.isArray(parsed)) return parsed;
+                        if (Array.isArray(parsed)) {
+                            const defaultMap = new Map(DEFAULT_QUESTIONS.map(function (q) { return [q.id, q]; }));
+                            return parsed.map(function (q) {
+                                if (q.id === 'plt-1' && defaultMap.has('plt-1')) {
+                                    q.options = clone(defaultMap.get('plt-1').options);
+                                }
+                                return q;
+                            });
+                        }
                     }
                 } catch (e) {
                     // Fallback to defaults if storage unavailable
@@ -542,17 +556,53 @@
                 if (e.target === modalEl) closeModal();
             });
 
-            document.getElementById('btn-save-questions').addEventListener('click', function () {
+            async function syncQuestionsToServer() {
+                if (!SYNC_URL) return null;
+                try {
+                    const res = await fetch(SYNC_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': CSRF_TOKEN,
+                        },
+                        body: JSON.stringify({ questions: questions }),
+                    });
+                    if (!res.ok) return null;
+                    return await res.json();
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            document.getElementById('btn-save-questions').addEventListener('click', async function () {
                 persistQuestions();
-                showToast('Susunan ' + questions.length + ' pertanyaan berhasil disimpan.');
+                const result = await syncQuestionsToServer();
+                showToast(result && result.message
+                    ? result.message
+                    : 'Susunan ' + questions.length + ' pertanyaan berhasil disimpan.');
             });
 
-            document.getElementById('btn-reset-questions').addEventListener('click', function () {
+            document.getElementById('btn-reset-questions').addEventListener('click', async function () {
                 questions = clone(DEFAULT_QUESTIONS);
                 persistQuestions();
                 renderAll();
+                await syncQuestionsToServer();
                 showToast('Daftar pertanyaan dikembalikan ke pengaturan awal.');
             });
+
+            const btnCopyLink = document.getElementById('btn-copy-public-link');
+            if (btnCopyLink) {
+                btnCopyLink.addEventListener('click', async function () {
+                    const url = btnCopyLink.getAttribute('data-copy-url') || '';
+                    try {
+                        await navigator.clipboard.writeText(url);
+                        showToast('Link form publik berhasil disalin.');
+                    } catch (e) {
+                        showToast('Salin manual link: ' + url);
+                    }
+                });
+            }
 
             renderAll();
         })();

@@ -2,7 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\FormQuestion;
+use App\Models\Pelatihan;
+use App\Models\PelatihanRegistration;
+use App\Support\DiklitFormDefaults;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\QueryException;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Throwable;
 
 class PelatihanController extends Controller
 {
@@ -11,120 +20,89 @@ class PelatihanController extends Controller
      */
     public function pendaftaran(): View
     {
-        $questions = [
-            [
-                'id' => 'plt-1',
-                'label' => 'Nama Pelatihan',
-                'type' => 'option',
-                'subtype' => 'select',
-                'required' => true,
-                'placeholder' => 'Pilih program pelatihan',
-                'options' => [
-                    'BTCLS (Basic Trauma Cardiac Life Support)',
-                    'Pelatihan K3RS & Tanggap Darurat',
-                    'Manajemen Mutu & Keselamatan Pasien',
-                    'PPI Dasar (Pencegahan & Pengendalian Infeksi)',
-                ],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'plt-2',
-                'label' => 'Nama Lengkap (Beserta Gelar)',
-                'type' => 'freetext',
-                'subtype' => 'text',
-                'required' => true,
-                'placeholder' => 'Contoh: Ns. Siti Rahmawati, S.Kep',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'plt-3',
-                'label' => 'NIK (Nomor Induk KTP)',
-                'type' => 'freetext',
-                'subtype' => 'number',
-                'required' => true,
-                'placeholder' => 'Masukkan 16 digit NIK sesuai KTP',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'plt-4',
-                'label' => 'Asal Instansi',
-                'type' => 'freetext',
-                'subtype' => 'text',
-                'required' => true,
-                'placeholder' => 'Contoh: RSD dr. Soebandi Jember / RSUD Kalisat',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'plt-5',
-                'label' => 'Alamat',
-                'type' => 'freetext',
-                'subtype' => 'textarea',
-                'required' => true,
-                'placeholder' => 'Masukkan alamat domisili lengkap',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'plt-6',
-                'label' => 'Nomor Hand Phone (WA Aktif)',
-                'type' => 'freetext',
-                'subtype' => 'tel',
-                'required' => true,
-                'placeholder' => 'Contoh: 081234567890',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'plt-7',
-                'label' => 'Email',
-                'type' => 'freetext',
-                'subtype' => 'email',
-                'required' => true,
-                'placeholder' => 'Contoh: nama@email.com',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'plt-8',
-                'label' => 'Bukti Pembayaran',
-                'type' => 'file',
-                'subtype' => 'file',
-                'required' => true,
-                'placeholder' => 'Unggah bukti transfer pembayaran pelatihan',
-                'options' => [],
-                'accept' => '.jpg,.jpeg,.png,.pdf',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'plt-9',
-                'label' => 'Nominal Pembayaran',
-                'type' => 'freetext',
-                'subtype' => 'number',
-                'required' => true,
-                'placeholder' => 'Contoh: 1500000',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-        ];
+        $questions = DiklitFormDefaults::resolveQuestions(FormQuestion::MODULE_PELATIHAN);
+        $programs = $this->loadProgramsForBuilder();
 
         return view('pelatihan.pendaftaran', [
+            'module' => FormQuestion::MODULE_PELATIHAN,
             'moduleName' => 'Pelatihan',
             'moduleIcon' => 'model_training',
-            'storageKey' => 'diklit_pelatihan_questions_v3',
+            'storageKey' => 'diklit_pelatihan_questions_v4',
             'dataRoute' => route('pelatihan.data'),
+            'publicFormUrl' => route('public.pelatihan.form'),
+            'syncUrl' => route('form-builder.sync', FormQuestion::MODULE_PELATIHAN),
             'questions' => $questions,
+            'programs' => $programs,
         ]);
+    }
+
+    public function storeProgram(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'start_date' => ['required', 'date'],
+            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
+            'fee' => ['nullable', 'integer', 'min:0'],
+            'quota' => ['nullable', 'integer', 'min:1'],
+            'is_active' => ['nullable', 'boolean'],
+        ], [
+            'end_date.after_or_equal' => 'Tanggal selesai harus sama atau setelah tanggal mulai.',
+        ]);
+
+        try {
+            Pelatihan::create([
+                'code' => 'TRN-' . strtoupper(Str::random(5)),
+                'name' => $validated['name'],
+                'start_date' => $validated['start_date'],
+                'end_date' => $validated['end_date'],
+                'fee' => (int) ($validated['fee'] ?? 0),
+                'quota' => (int) ($validated['quota'] ?? 30),
+                'is_active' => $request->boolean('is_active', true),
+            ]);
+        } catch (QueryException) {
+            return back()->withErrors(['program' => 'Database belum terhubung atau tabel pelatihans belum dimigrasi.']);
+        }
+
+        return redirect()
+            ->route('pelatihan.pendaftaran')
+            ->with('program_notice', 'Program pelatihan "' . $validated['name'] . '" berhasil ditambahkan.');
+    }
+
+    public function updateProgram(Request $request, Pelatihan $pelatihan): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'start_date' => ['required', 'date'],
+            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
+            'fee' => ['nullable', 'integer', 'min:0'],
+            'quota' => ['nullable', 'integer', 'min:1'],
+            'is_active' => ['nullable', 'boolean'],
+        ], [
+            'end_date.after_or_equal' => 'Tanggal selesai harus sama atau setelah tanggal mulai.',
+        ]);
+
+        $pelatihan->update([
+            'name' => $validated['name'],
+            'start_date' => $validated['start_date'],
+            'end_date' => $validated['end_date'],
+            'fee' => (int) ($validated['fee'] ?? 0),
+            'quota' => (int) ($validated['quota'] ?? 30),
+            'is_active' => $request->boolean('is_active'),
+        ]);
+
+        return redirect()
+            ->route('pelatihan.pendaftaran')
+            ->with('program_notice', 'Periode pelatihan "' . $pelatihan->name . '" berhasil diperbarui.');
+    }
+
+    public function destroyProgram(Pelatihan $pelatihan): RedirectResponse
+    {
+        $name = $pelatihan->name;
+        $pelatihan->delete();
+
+        return redirect()
+            ->route('pelatihan.pendaftaran')
+            ->with('program_notice', 'Program pelatihan "' . $name . '" dihapus.');
     }
 
     /**
@@ -132,7 +110,7 @@ class PelatihanController extends Controller
      */
     public function data(): View
     {
-        $participants = [
+        $participants = $this->loadParticipantsFromDatabase() ?? [
             [
                 'code' => 'PLT-2026-0210',
                 'training_name' => 'BTCLS (Basic Trauma Cardiac Life Support)',
@@ -189,65 +167,9 @@ class PelatihanController extends Controller
                 'registered_at' => '13 Des 2026',
                 'status' => 'Selesai',
             ],
-            [
-                'code' => 'PLT-2026-0206',
-                'training_name' => 'BTCLS (Basic Trauma Cardiac Life Support)',
-                'name' => 'Ns. Eko Prasetyo, S.Kep',
-                'nik' => '3509172209930001',
-                'institution' => 'RSUD Balung Jember',
-                'address' => 'Jl. Rambipuji No. 19, Balung, Jember',
-                'phone' => '081259883311',
-                'email' => 'eko.prasetyo@rsudbalung.go.id',
-                'payment_proof_file' => 'transfer-btcls-eko.jpg',
-                'payment_amount' => 1750000,
-                'registered_at' => '12 Des 2026',
-                'status' => 'Terverifikasi',
-            ],
-            [
-                'code' => 'PLT-2026-0205',
-                'training_name' => 'Manajemen Mutu & Keselamatan Pasien',
-                'name' => 'Fitria Nur Hidayah, S.Farm., Apt',
-                'nik' => '3509206103950005',
-                'institution' => 'RS Bina Sehat Jember',
-                'address' => 'Jl. Jayanegara No. 7, Kaliwates, Jember',
-                'phone' => '085749201133',
-                'email' => 'fitria.hidayah@rsbinasehat.co.id',
-                'payment_proof_file' => '',
-                'payment_amount' => 1500000,
-                'registered_at' => '11 Des 2026',
-                'status' => 'Menunggu',
-            ],
-            [
-                'code' => 'PLT-2026-0204',
-                'training_name' => 'Pelatihan K3RS & Tanggap Darurat',
-                'name' => 'Ahmad Fauzi, A.Md.AK',
-                'nik' => '3509150506920007',
-                'institution' => 'RSD dr. Soebandi Jember',
-                'address' => 'Jl. Mastrip Timur No. 88, Jember',
-                'phone' => '081945112233',
-                'email' => 'ahmad.fauzi@rsdsoebandi.id',
-                'payment_proof_file' => 'bukti-k3rs-fauzi.pdf',
-                'payment_amount' => 1250000,
-                'registered_at' => '10 Des 2026',
-                'status' => 'Selesai',
-            ],
-            [
-                'code' => 'PLT-2026-0203',
-                'training_name' => 'PPI Dasar (Pencegahan & Pengendalian Infeksi)',
-                'name' => 'Rina Kartika Sari, S.Kep',
-                'nik' => '3509064911970002',
-                'institution' => 'Klinik Pratama Medika',
-                'address' => 'Jl. Gajah Mada No. 112, Kaliwates, Jember',
-                'phone' => '082139445566',
-                'email' => 'rina.kartika@gmail.com',
-                'payment_proof_file' => 'bukti-rina.jpg',
-                'payment_amount' => 950000,
-                'registered_at' => '09 Des 2026',
-                'status' => 'Ditolak',
-            ],
         ];
 
-        $trainings = [
+        $trainings = $this->loadTrainingsFromDatabase() ?? [
             'BTCLS (Basic Trauma Cardiac Life Support)',
             'Pelatihan K3RS & Tanggap Darurat',
             'Manajemen Mutu & Keselamatan Pasien',
@@ -256,5 +178,95 @@ class PelatihanController extends Controller
         $statuses = ['Terverifikasi', 'Menunggu', 'Selesai', 'Ditolak'];
 
         return view('pelatihan.data', compact('participants', 'trainings', 'statuses'));
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function loadProgramsForBuilder(): array
+    {
+        try {
+            $rows = Pelatihan::query()->orderBy('start_date')->orderBy('name')->get();
+
+            if ($rows->isNotEmpty()) {
+                return $rows->map(fn (Pelatihan $p) => [
+                    'id' => $p->id,
+                    'code' => $p->code,
+                    'name' => $p->name,
+                    'start_date' => $p->start_date?->toDateString(),
+                    'end_date' => $p->end_date?->toDateString(),
+                    'start_label' => $p->start_date?->translatedFormat('d M Y') ?? '-',
+                    'end_label' => $p->end_date?->translatedFormat('d M Y') ?? '-',
+                    'fee' => $p->fee,
+                    'quota' => $p->quota,
+                    'is_active' => $p->is_active,
+                    'status' => $p->periodStatus(),
+                    'persisted' => true,
+                ])->all();
+            }
+        } catch (Throwable) {
+            // Fallback when database is unavailable
+        }
+
+        return [
+            [
+                'id' => null,
+                'code' => 'TRN-BTCLS',
+                'name' => 'BTCLS (Basic Trauma Cardiac Life Support)',
+                'start_date' => now()->subDays(5)->toDateString(),
+                'end_date' => now()->addDays(15)->toDateString(),
+                'start_label' => now()->subDays(5)->translatedFormat('d M Y'),
+                'end_label' => now()->addDays(15)->translatedFormat('d M Y'),
+                'fee' => 1750000,
+                'quota' => 30,
+                'is_active' => true,
+                'status' => 'Dibuka',
+                'persisted' => false,
+            ],
+            [
+                'id' => null,
+                'code' => 'TRN-K3RS',
+                'name' => 'Pelatihan K3RS & Tanggap Darurat',
+                'start_date' => now()->subDays(2)->toDateString(),
+                'end_date' => now()->addDays(20)->toDateString(),
+                'start_label' => now()->subDays(2)->translatedFormat('d M Y'),
+                'end_label' => now()->addDays(20)->translatedFormat('d M Y'),
+                'fee' => 1250000,
+                'quota' => 40,
+                'is_active' => true,
+                'status' => 'Dibuka',
+                'persisted' => false,
+            ],
+        ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>|null
+     */
+    private function loadParticipantsFromDatabase(): ?array
+    {
+        try {
+            $rows = PelatihanRegistration::query()->latest('registered_at')->get();
+
+            return $rows->isNotEmpty()
+                ? $rows->map(fn (PelatihanRegistration $r) => $r->toTableArray())->all()
+                : null;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /**
+     * @return array<int, string>|null
+     */
+    private function loadTrainingsFromDatabase(): ?array
+    {
+        try {
+            $names = Pelatihan::query()->where('is_active', true)->pluck('name')->all();
+
+            return ! empty($names) ? $names : null;
+        } catch (Throwable) {
+            return null;
+        }
     }
 }

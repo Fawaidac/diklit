@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\FormQuestion;
+use App\Models\PenelitianRegistration;
+use App\Support\DiklitFormDefaults;
 use Illuminate\Contracts\View\View;
+use Throwable;
 
 class PenelitianController extends Controller
 {
@@ -11,172 +15,16 @@ class PenelitianController extends Controller
      */
     public function pendaftaran(): View
     {
-        $questions = [
-            [
-                'id' => 'pnl-1',
-                'label' => 'Nama Lengkap',
-                'type' => 'freetext',
-                'subtype' => 'text',
-                'required' => true,
-                'placeholder' => 'Masukkan nama lengkap beserta gelar (jika ada)',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-2',
-                'label' => 'Nomor HP',
-                'type' => 'freetext',
-                'subtype' => 'tel',
-                'required' => true,
-                'placeholder' => 'Contoh: 081234567890',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-3',
-                'label' => 'Asal Institusi Peneliti',
-                'type' => 'freetext',
-                'subtype' => 'text',
-                'required' => true,
-                'placeholder' => 'Contoh: Universitas Jember / RSD dr. Soebandi',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-4',
-                'label' => 'Institusi Peneliti',
-                'type' => 'option',
-                'subtype' => 'select',
-                'required' => true,
-                'placeholder' => 'Pilih kategori institusi peneliti',
-                'options' => [
-                    'Akademisi',
-                    'OPD',
-                    'LSM/NGO',
-                    'Internal Rumah Sakit',
-                ],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-5',
-                'label' => 'Jenis Penelitian',
-                'type' => 'option',
-                'subtype' => 'radio',
-                'required' => true,
-                'placeholder' => '',
-                'options' => [
-                    'Kuantitatif',
-                    'Kualitatif',
-                ],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-6',
-                'label' => 'Kelompok Profesi',
-                'type' => 'option',
-                'subtype' => 'select',
-                'required' => true,
-                'placeholder' => 'Pilih kelompok profesi',
-                'options' => [
-                    'Dosen',
-                    'Mahasiswa',
-                    'Staf Medis / Dokter',
-                    'Perawat / Bidan',
-                    'Nakes Lain',
-                ],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-7',
-                'label' => 'Jenis Pendidikan (Jika Mahasiswa)',
-                'type' => 'option',
-                'subtype' => 'select',
-                'required' => false,
-                'placeholder' => 'Pilih jenjang pendidikan mahasiswa',
-                'options' => [
-                    'Mahasiswa D3/D4',
-                    'Mahasiswa S1',
-                    'Mahasiswa S2',
-                    'Mahasiswa S3',
-                ],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-8',
-                'label' => 'Judul Penelitian',
-                'type' => 'freetext',
-                'subtype' => 'textarea',
-                'required' => true,
-                'placeholder' => 'Tuliskan judul penelitian secara lengkap',
-                'options' => [],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-9',
-                'label' => 'Pengambilan Data',
-                'type' => 'option',
-                'subtype' => 'radio',
-                'required' => true,
-                'placeholder' => '',
-                'options' => [
-                    'Studi Pendahuluan',
-                    'Penelitian',
-                ],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-10',
-                'label' => 'Apakah anda puas dengan pelayanan di bidang diklit? (1. Kurang Puas, 2. Puas, 3. Sangat Puas)',
-                'type' => 'option',
-                'subtype' => 'radio',
-                'required' => true,
-                'placeholder' => '',
-                'options' => [
-                    '1',
-                    '2',
-                    '3',
-                ],
-                'accept' => '',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-11',
-                'label' => 'Bukti Mengikuti / Follow Media Sosial RSD dr. Soebandi Jember',
-                'type' => 'file',
-                'subtype' => 'file',
-                'required' => true,
-                'placeholder' => 'Unggah tangkapan layar bukti follow media sosial',
-                'options' => [],
-                'accept' => '.jpg,.jpeg,.png,.pdf',
-                'maxSizeMb' => 2,
-            ],
-            [
-                'id' => 'pnl-12',
-                'label' => 'Bukti Pembayaran',
-                'type' => 'file',
-                'subtype' => 'file',
-                'required' => true,
-                'placeholder' => 'Unggah bukti pembayaran resmi',
-                'options' => [],
-                'accept' => '.jpg,.jpeg,.png,.pdf',
-                'maxSizeMb' => 2,
-            ],
-        ];
+        $questions = DiklitFormDefaults::resolveQuestions(FormQuestion::MODULE_PENELITIAN);
 
         return view('penelitian.pendaftaran', [
+            'module' => FormQuestion::MODULE_PENELITIAN,
             'moduleName' => 'Penelitian',
             'moduleIcon' => 'science',
             'storageKey' => 'diklit_penelitian_questions_v1',
             'dataRoute' => route('penelitian.data'),
+            'publicFormUrl' => route('public.penelitian.form'),
+            'syncUrl' => route('form-builder.sync', FormQuestion::MODULE_PENELITIAN),
             'questions' => $questions,
         ]);
     }
@@ -186,7 +34,7 @@ class PenelitianController extends Controller
      */
     public function data(): View
     {
-        $participants = [
+        $participants = $this->loadParticipantsFromDatabase() ?? [
             [
                 'code' => 'PNL-2026-0142',
                 'name' => 'dr. Siti Rahmawati',
@@ -255,108 +103,6 @@ class PenelitianController extends Controller
                 'registered_at' => '14 Des 2026',
                 'status' => 'Selesai',
             ],
-            [
-                'code' => 'PNL-2026-0138',
-                'name' => 'Putri Melati Sari',
-                'phone' => '082334556677',
-                'institution_origin' => 'Universitas dr. Soebandi',
-                'institution_type' => 'Akademisi',
-                'research_type' => 'Kuantitatif',
-                'profession' => 'Mahasiswa',
-                'education_level' => 'Mahasiswa D3/D4',
-                'research_title' => 'Gambaran Tingkat Kecemasan Pasien Pra Operasi Elektif di Ruang Bedah Sentral',
-                'data_collection' => 'Studi Pendahuluan',
-                'satisfaction_score' => 2,
-                'social_proof_file' => 'ig-putri.jpg',
-                'payment_proof_file' => 'bayar-putri.jpg',
-                'registered_at' => '13 Des 2026',
-                'status' => 'Terverifikasi',
-            ],
-            [
-                'code' => 'PNL-2026-0137',
-                'name' => 'Fitria Nur Hidayah, S.Tr.Keb',
-                'phone' => '085749201133',
-                'institution_origin' => 'Yayasan Peduli Kesehatan Ibu',
-                'institution_type' => 'LSM/NGO',
-                'research_type' => 'Kualitatif',
-                'profession' => 'Perawat / Bidan',
-                'education_level' => null,
-                'research_title' => 'Pendampingan Persalinan Berbasis Budaya Lokal pada Ibu Hamil Risiko Tinggi',
-                'data_collection' => 'Penelitian',
-                'satisfaction_score' => 1,
-                'social_proof_file' => 'follow-fitria.png',
-                'payment_proof_file' => '',
-                'registered_at' => '12 Des 2026',
-                'status' => 'Menunggu',
-            ],
-            [
-                'code' => 'PNL-2026-0136',
-                'name' => 'dr. Hendra Wijaya, Sp.PD',
-                'phone' => '081135889900',
-                'institution_origin' => 'RSD dr. Soebandi Jember',
-                'institution_type' => 'Internal Rumah Sakit',
-                'research_type' => 'Kuantitatif',
-                'profession' => 'Staf Medis / Dokter',
-                'education_level' => null,
-                'research_title' => 'Profil Klinis Pasien Diabetes Melitus Tipe 2 dengan Komplikasi Nefropati Diabetik',
-                'data_collection' => 'Penelitian',
-                'satisfaction_score' => 3,
-                'social_proof_file' => 'sosmed-hendra.jpg',
-                'payment_proof_file' => 'bukti-hendra.pdf',
-                'registered_at' => '11 Des 2026',
-                'status' => 'Selesai',
-            ],
-            [
-                'code' => 'PNL-2026-0135',
-                'name' => 'Nadia Kusuma Wardani',
-                'phone' => '082139445566',
-                'institution_origin' => 'Universitas Airlangga',
-                'institution_type' => 'Akademisi',
-                'research_type' => 'Kualitatif',
-                'profession' => 'Mahasiswa',
-                'education_level' => 'Mahasiswa S2',
-                'research_title' => 'Analisis Kebijakan Tata Kelola Rekam Medis Elektronik di Rumah Sakit Tipe B',
-                'data_collection' => 'Penelitian',
-                'satisfaction_score' => 2,
-                'social_proof_file' => '',
-                'payment_proof_file' => 'bayar-nadia.pdf',
-                'registered_at' => '10 Des 2026',
-                'status' => 'Ditolak',
-            ],
-            [
-                'code' => 'PNL-2026-0134',
-                'name' => 'Dr. Ahmad Fauzi, M.Kes',
-                'phone' => '081945112233',
-                'institution_origin' => 'Universitas Jember',
-                'institution_type' => 'Akademisi',
-                'research_type' => 'Kuantitatif',
-                'profession' => 'Mahasiswa',
-                'education_level' => 'Mahasiswa S3',
-                'research_title' => 'Model Prediksi Lama Rawat Inap Pasien Stroke Iskemik Berbasis Skor Klinis',
-                'data_collection' => 'Penelitian',
-                'satisfaction_score' => 3,
-                'social_proof_file' => 'follow-fauzi.jpg',
-                'payment_proof_file' => 'bukti-fauzi.pdf',
-                'registered_at' => '09 Des 2026',
-                'status' => 'Terverifikasi',
-            ],
-            [
-                'code' => 'PNL-2026-0133',
-                'name' => 'Ns. Eko Prasetyo, S.Kep',
-                'phone' => '081259883311',
-                'institution_origin' => 'RSD dr. Soebandi Jember',
-                'institution_type' => 'Internal Rumah Sakit',
-                'research_type' => 'Kuantitatif',
-                'profession' => 'Perawat / Bidan',
-                'education_level' => null,
-                'research_title' => 'Efektivitas Edukasi Terstruktur terhadap Kepatuhan Kontrol Pasien Gagal Jantung',
-                'data_collection' => 'Studi Pendahuluan',
-                'satisfaction_score' => 3,
-                'social_proof_file' => 'sosmed-eko.png',
-                'payment_proof_file' => 'bukti-eko.pdf',
-                'registered_at' => '08 Des 2026',
-                'status' => 'Selesai',
-            ],
         ];
 
         $institutionTypes = ['Akademisi', 'OPD', 'LSM/NGO', 'Internal Rumah Sakit'];
@@ -371,5 +117,21 @@ class PenelitianController extends Controller
             'dataCollections',
             'statuses'
         ));
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>|null
+     */
+    private function loadParticipantsFromDatabase(): ?array
+    {
+        try {
+            $rows = PenelitianRegistration::query()->latest('registered_at')->get();
+
+            return $rows->isNotEmpty()
+                ? $rows->map(fn (PenelitianRegistration $r) => $r->toTableArray())->all()
+                : null;
+        } catch (Throwable) {
+            return null;
+        }
     }
 }
