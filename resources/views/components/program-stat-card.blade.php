@@ -9,7 +9,7 @@
 ])
 
 <article data-component-id="card-program-stat" data-component-type="card" data-component-variant="elevated"
-    {{ $attributes->merge(['class' => 'animate-enter rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full transition-all duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:shadow-md']) }}>
+    {{ $attributes->merge(['class' => 'animate-enter rounded-xl bg-light-surface-container-lowest p-gutter-lg shadow-card flex flex-col justify-between gap-gutter-md h-full transition-all duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:shadow-card-hover']) }}>
     <header class="flex items-start justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
             <div

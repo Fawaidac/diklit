@@ -5,9 +5,9 @@
     @include('partials.head')
 </head>
 
-<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+<body class="bg-light-background text-light-on-surface font-body antialiased">
 
-    <div class="min-h-[1024px] w-full bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="min-h-[1024px] w-full bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
         <div class="max-w-[1360px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
             @include('partials.header')
 

@@ -17,7 +17,7 @@
 
 <!-- Left Panel: Pendapatan Diklat Stats (8 cols) -->
 <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
-    class="animate-enter stagger-2 lg:col-span-8 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg h-full transition-shadow duration-surface-enter ease-surface-enter hover:shadow-md">
+    class="animate-enter stagger-2 lg:col-span-8 rounded-xl bg-light-surface-container-lowest p-gutter-lg shadow-card flex flex-col justify-between gap-gutter-lg h-full transition-shadow duration-surface-enter ease-surface-enter hover:shadow-card-hover">
     <!-- Card Header -->
     <header class="flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
@@ -50,7 +50,7 @@
                 <div role="tablist" aria-label="Periode pendapatan"
                     class="inline-flex items-center p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant gap-1">
                     <button role="tab" id="period-month" aria-selected="true" tabindex="0"
-                        class="px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+                        class="px-3 py-1.5 rounded-full bg-light-primary-container text-white font-label text-label-md transition-colors duration-state-change ease-state-change">
                         <span data-design-text-token="label-md">Bulan ini</span>
                     </button>
                     <button role="tab" id="period-year" aria-selected="false" tabindex="-1"
@@ -64,7 +64,7 @@
 
     <!-- Main Rupiah Revenue Summary Banner -->
     <div
-        class="rounded-lg bg-brand-pink-soft border border-brand-pink-tint p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        class="rounded-lg bg-brand-pink-soft p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">
                 Total Pendapatan Diklat

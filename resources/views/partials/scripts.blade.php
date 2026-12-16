@@ -79,7 +79,7 @@
             tabMonth.setAttribute('tabindex', isMonth ? '0' : '-1');
             tabYear.setAttribute('tabindex', isMonth ? '-1' : '0');
 
-            const activeClasses = 'px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change';
+            const activeClasses = 'px-3 py-1.5 rounded-full bg-light-primary-container text-white font-label text-label-md transition-colors duration-state-change ease-state-change';
             const inactiveClasses = 'px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-light-on-surface';
 
             tabMonth.className = isMonth ? activeClasses : inactiveClasses;

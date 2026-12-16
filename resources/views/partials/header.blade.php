@@ -3,7 +3,7 @@
     <!-- Brand -->
     <a href="{{ route('dashboard') }}" class="flex items-center gap-gutter-sm">
         <div
-            class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+            class="w-10 h-10 rounded-full bg-light-primary-container text-white flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-title-lg"
                 style="font-variation-settings: 'FILL' 1;">bolt</span>
         </div>

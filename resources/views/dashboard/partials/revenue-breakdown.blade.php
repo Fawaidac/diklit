@@ -33,7 +33,7 @@
 
 <!-- Right Panel: Rincian Pendapatan Donut Chart (4 cols) -->
 <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
-    class="animate-enter stagger-3 lg:col-span-4 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg h-full transition-shadow duration-surface-enter ease-surface-enter hover:shadow-md">
+    class="animate-enter stagger-3 lg:col-span-4 rounded-xl bg-light-surface-container-lowest p-gutter-lg shadow-card flex flex-col justify-between gap-gutter-lg h-full transition-shadow duration-surface-enter ease-surface-enter hover:shadow-card-hover">
     <!-- Card Header -->
     <header class="flex items-start justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
@@ -92,7 +92,7 @@
     <div class="grid grid-cols-2 gap-gutter-sm">
         @foreach ($revenueBreakdown as $item)
             <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
-                class="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2.5 flex flex-col gap-1 transition-all duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-brand-pink-tint hover:bg-brand-pink-soft/50">
+                class="rounded bg-light-surface-container-low/80 border border-transparent px-3 py-2.5 flex flex-col gap-1 transition-all duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-brand-pink-tint hover:bg-brand-pink-soft/50">
                 <div class="flex items-center gap-gutter-xs">
                     <span class="w-2.5 h-2.5 rounded-full {{ $item['dotClass'] }} shrink-0"></span>
                     <span data-design-text-token="body-sm"
