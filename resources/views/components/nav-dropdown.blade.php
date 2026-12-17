@@ -18,7 +18,7 @@
         aria-haspopup="true"
         aria-expanded="false"
         tabindex="{{ $active ? '0' : '-1' }}"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full {{ $buttonClasses }} font-label text-label-lg transition-all duration-state-change ease-state-change shrink-0">
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md {{ $buttonClasses }} font-label text-label-lg transition-all duration-state-change ease-state-change shrink-0">
         @if ($icon)
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">{{ $icon }}</span>
         @endif

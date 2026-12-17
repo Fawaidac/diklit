@@ -58,7 +58,7 @@
                         </div>
 
                         <a href="{{ route('public.' . $module . '.form') }}"
-                            class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary-container text-white font-label text-label-md shadow-card hover:opacity-95">
+                            class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-light-primary-container text-white font-label text-label-md shadow-card hover:opacity-95">
                             <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
                             <span>Isi Pendaftaran Baru</span>
                         </a>
@@ -99,13 +99,8 @@
                                     @endif
                                 </label>
 
-                                @if ($q['type'] === 'freetext')
-                                    @if (($q['subtype'] ?? 'text') === 'textarea')
-                                        <textarea id="field-{{ $qKey }}" name="{{ $fieldName }}" rows="3"
-                                            {{ $isRequired ? 'required' : '' }}
-                                            placeholder="{{ $q['placeholder'] ?? 'Tulis jawaban...' }}"
-                                            class="w-full rounded-lg border border-light-outline-variant/60 bg-light-background/80 px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-brand-pink focus:ring-brand-pink">{{ is_string($oldVal) ? $oldVal : '' }}</textarea>
-                                    @elseif (($q['subtype'] ?? 'text') === 'daterange')
+                                @if ($q['type'] === 'date' || in_array($q['subtype'] ?? '', ['date', 'daterange'], true))
+                                    @if (($q['subtype'] ?? 'date') === 'daterange')
                                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                             <div class="flex flex-col gap-1">
                                                 <span class="text-body-sm text-light-on-surface-variant">Tanggal Mulai</span>
@@ -120,6 +115,18 @@
                                                     class="w-full rounded-lg border border-light-outline-variant/60 bg-light-background/80 px-3.5 py-2.5 text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-brand-pink focus:ring-brand-pink">
                                             </div>
                                         </div>
+                                    @else
+                                        <input id="field-{{ $qKey }}" type="date" name="{{ $fieldName }}"
+                                            value="{{ is_string($oldVal) ? $oldVal : '' }}"
+                                            {{ $isRequired ? 'required' : '' }}
+                                            class="w-full rounded-lg border border-light-outline-variant/60 bg-light-background/80 px-3.5 py-2.5 text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-brand-pink focus:ring-brand-pink">
+                                    @endif
+                                @elseif ($q['type'] === 'freetext')
+                                    @if (($q['subtype'] ?? 'text') === 'textarea')
+                                        <textarea id="field-{{ $qKey }}" name="{{ $fieldName }}" rows="3"
+                                            {{ $isRequired ? 'required' : '' }}
+                                            placeholder="{{ $q['placeholder'] ?? 'Tulis jawaban...' }}"
+                                            class="w-full rounded-lg border border-light-outline-variant/60 bg-light-background/80 px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-brand-pink focus:ring-brand-pink">{{ is_string($oldVal) ? $oldVal : '' }}</textarea>
                                     @else
                                         @php
                                             $htmlType = in_array($q['subtype'] ?? 'text', ['tel', 'email', 'number'], true) ? $q['subtype'] : 'text';

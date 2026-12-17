@@ -23,12 +23,12 @@
             </span>
             <div class="flex items-center gap-1.5 shrink-0">
                 <button id="btn-copy-public-link" type="button" data-copy-url="{{ $publicFormUrl }}"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-lowest shadow-card font-label text-label-sm text-light-on-surface hover:bg-brand-pink-soft hover:text-light-primary transition-colors">
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-light-surface-container-lowest shadow-card font-label text-label-sm text-light-on-surface hover:bg-brand-pink-soft hover:text-light-primary transition-colors">
                     <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
                     <span>Salin Link</span>
                 </button>
                 <a href="{{ $publicFormUrl }}" target="_blank" rel="noopener"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary-container text-white font-label text-label-sm hover:opacity-95 transition-opacity">
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-light-primary-container text-white font-label text-label-sm hover:opacity-95 transition-opacity">
                     <span>Buka</span>
                     <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
                 </a>
@@ -42,7 +42,7 @@
 
         <div class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-end">
             <button type="button"
-                class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-light-primary-container text-white font-label text-label-md opacity-90 cursor-default">
+                class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-md bg-light-primary-container text-white font-label text-label-md opacity-90 cursor-default">
                 <span>Kirim Pendaftaran</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
             </button>

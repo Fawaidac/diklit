@@ -215,7 +215,7 @@ class DiklitFormDefaults
                 [
                     'id' => 'mg-4',
                     'label' => 'Tanggal Magang',
-                    'type' => 'freetext',
+                    'type' => 'date',
                     'subtype' => 'daterange',
                     'required' => true,
                     'placeholder' => '',

@@ -85,10 +85,10 @@
                 },
                 borderRadius: {
                     'sm': '6px',
-                    'DEFAULT': '12px',
-                    'md': '16px',
-                    'lg': '20px',
-                    'xl': '24px',
+                    'DEFAULT': '10px',
+                    'md': '12px',
+                    'lg': '14px',
+                    'xl': '18px',
                     'full': '9999px',
                 },
                 spacing: {

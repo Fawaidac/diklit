@@ -78,7 +78,7 @@ class PublicRegistrationController extends Controller
             'questions' => ['required', 'array'],
             'questions.*.id' => ['required', 'string', 'max:64'],
             'questions.*.label' => ['required', 'string', 'max:255'],
-            'questions.*.type' => ['required', Rule::in(['freetext', 'option', 'file'])],
+            'questions.*.type' => ['required', Rule::in(['freetext', 'option', 'date', 'file'])],
             'questions.*.subtype' => ['required', 'string', 'max:32'],
             'questions.*.required' => ['required', 'boolean'],
             'questions.*.placeholder' => ['nullable', 'string', 'max:255'],
@@ -158,12 +158,16 @@ class PublicRegistrationController extends Controller
                     'string',
                     ! empty($options) ? Rule::in($options) : null,
                 ]);
-            } elseif (($q['subtype'] ?? 'text') === 'daterange') {
-                $rules["answers.$key"] = [$reqRule, 'array'];
-                $rules["answers.$key.start"] = [$reqRule, 'date'];
-                $rules["answers.$key.end"] = [$reqRule, 'date', "after_or_equal:answers.$key.start"];
-                $attributes["answers.$key.start"] = $q['label'] . ' (Tanggal Mulai)';
-                $attributes["answers.$key.end"] = $q['label'] . ' (Tanggal Selesai)';
+            } elseif ($q['type'] === 'date' || in_array($q['subtype'] ?? '', ['date', 'daterange'], true)) {
+                if (($q['subtype'] ?? 'date') === 'daterange') {
+                    $rules["answers.$key"] = [$reqRule, 'array'];
+                    $rules["answers.$key.start"] = [$reqRule, 'date'];
+                    $rules["answers.$key.end"] = [$reqRule, 'date', "after_or_equal:answers.$key.start"];
+                    $attributes["answers.$key.start"] = $q['label'] . ' (Tanggal Mulai)';
+                    $attributes["answers.$key.end"] = $q['label'] . ' (Tanggal Selesai)';
+                } else {
+                    $rules["answers.$key"] = [$reqRule, 'date'];
+                }
             } else {
                 $subtypeRule = match ($q['subtype'] ?? 'text') {
                     'email' => 'email',

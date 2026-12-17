@@ -77,7 +77,7 @@
             <a href="{{ route('dashboard') }}" role="tab" id="nav-dashboard"
                 aria-selected="{{ $isDashboard ? 'true' : 'false' }}"
                 tabindex="{{ $isDashboard ? '0' : '-1' }}"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full {{ $isDashboard ? $activeTabClasses : $inactiveTabClasses }} font-label text-label-lg transition-all duration-state-change ease-state-change shrink-0">
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md {{ $isDashboard ? $activeTabClasses : $inactiveTabClasses }} font-label text-label-lg transition-all duration-state-change ease-state-change shrink-0">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
                 <span data-design-text-token="label-lg">Dashboard</span>
             </a>
@@ -97,7 +97,7 @@
             <!-- <a href="#report" role="tab" id="nav-report"
                 aria-selected="{{ $isReport ? 'true' : 'false' }}"
                 tabindex="{{ $isReport ? '0' : '-1' }}"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full {{ $isReport ? $activeTabClasses : $inactiveTabClasses }} font-label text-label-lg transition-all duration-state-change ease-state-change shrink-0">
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md {{ $isReport ? $activeTabClasses : $inactiveTabClasses }} font-label text-label-lg transition-all duration-state-change ease-state-change shrink-0">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
                 <span data-design-text-token="label-lg">Report</span>
             </a> -->

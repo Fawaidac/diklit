@@ -38,7 +38,7 @@
         <p class="font-title text-title-md text-light-on-surface">Data tidak ditemukan</p>
         <p class="font-body text-body-sm text-light-on-surface-variant">Coba ubah kata kunci pencarian atau reset filter yang aktif.</p>
         <button id="btn-empty-reset" type="button"
-            class="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-pink-soft text-light-on-primary-container font-label text-label-md hover:bg-brand-pink-tint">
+            class="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-brand-pink-soft text-light-on-primary-container font-label text-label-md hover:bg-brand-pink-tint">
             <span>Reset Semua Filter</span>
         </button>
     </div>
@@ -53,7 +53,7 @@
             <div class="flex items-center gap-1.5">
                 <label for="table-per-page" class="font-body text-body-sm text-light-on-surface-variant">Baris:</label>
                 <select id="table-per-page"
-                    class="rounded-full border border-light-outline-variant/60 bg-light-surface-container-lowest px-3 py-1 text-body-sm text-light-on-surface focus:border-brand-pink focus:ring-brand-pink">
+                    class="rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest px-3 py-1 text-body-sm text-light-on-surface focus:border-brand-pink focus:ring-brand-pink">
                     <option value="5">5</option>
                     <option value="8" selected>8</option>
                     <option value="12">12</option>

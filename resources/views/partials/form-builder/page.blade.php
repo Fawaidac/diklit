@@ -15,28 +15,28 @@
             Pendaftaran {{ $moduleName }}
         </h1>
         <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-            Atur daftar pertanyaan pendaftaran {{ strtolower($moduleName) }}, jenis jawaban (Freetext, Opsi, atau File), dan urutan tampilan dengan drag &amp; drop.
+            Atur daftar pertanyaan pendaftaran {{ strtolower($moduleName) }}, jenis jawaban (Freetext, Opsi, Tanggal, atau File), dan urutan tampilan dengan drag &amp; drop.
         </p>
     </div>
 
     <div class="animate-enter stagger-1 flex flex-wrap items-center gap-gutter-sm">
         <a href="{{ $dataRoute }}"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-lowest shadow-card text-light-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-brand-pink-soft hover:text-light-primary">
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-light-surface-container-lowest shadow-card text-light-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-brand-pink-soft hover:text-light-primary">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
             <span>Lihat Data</span>
         </a>
         <button id="btn-reset-questions" type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-lowest shadow-card text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-brand-pink-soft hover:text-light-on-surface">
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-light-surface-container-lowest shadow-card text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-brand-pink-soft hover:text-light-on-surface">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
             <span>Reset</span>
         </button>
         <button id="btn-save-questions" type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-brand-pink-soft text-light-on-primary-container font-label text-label-md transition-colors duration-state-change hover:bg-brand-pink-tint">
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-brand-pink-soft text-light-on-primary-container font-label text-label-md transition-colors duration-state-change hover:bg-brand-pink-tint">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
             <span>Simpan Susunan</span>
         </button>
         <button id="btn-add-question" type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-primary-container text-white font-label text-label-md shadow-card transition-all duration-state-change hover:opacity-95 active:scale-95">
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-light-primary-container text-white font-label text-label-md shadow-card transition-all duration-state-change hover:opacity-95 active:scale-95">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
             <span>Tambah Pertanyaan</span>
         </button>
@@ -82,6 +82,7 @@
             const countBadgeEl = document.getElementById('question-count-badge');
             const summaryFreetextEl = document.getElementById('summary-count-freetext');
             const summaryOptionEl = document.getElementById('summary-count-option');
+            const summaryDateEl = document.getElementById('summary-count-date');
             const summaryFileEl = document.getElementById('summary-count-file');
 
             const modalEl = document.getElementById('question-modal');
@@ -167,6 +168,12 @@
                             icon: 'checklist',
                             badgeClass: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
                         };
+                    case 'date':
+                        return {
+                            label: 'Tanggal (Date)',
+                            icon: 'calendar_today',
+                            badgeClass: 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
+                        };
                     case 'file':
                         return {
                             label: 'Upload File',
@@ -191,10 +198,13 @@
             function updateSummary() {
                 if (countBadgeEl) countBadgeEl.textContent = questions.length + ' Pertanyaan';
                 if (summaryFreetextEl) {
-                    summaryFreetextEl.textContent = questions.filter(function (q) { return q.type === 'freetext'; }).length;
+                    summaryFreetextEl.textContent = questions.filter(function (q) { return q.type === 'freetext' && q.subtype !== 'daterange' && q.subtype !== 'date'; }).length;
                 }
                 if (summaryOptionEl) {
                     summaryOptionEl.textContent = questions.filter(function (q) { return q.type === 'option'; }).length;
+                }
+                if (summaryDateEl) {
+                    summaryDateEl.textContent = questions.filter(function (q) { return q.type === 'date' || q.subtype === 'date' || q.subtype === 'daterange'; }).length;
                 }
                 if (summaryFileEl) {
                     summaryFileEl.textContent = questions.filter(function (q) { return q.type === 'file'; }).length;
@@ -221,12 +231,14 @@
                     card.dataset.index = String(index);
 
                     let detailHtml = '';
-                    if (q.type === 'freetext') {
+                    if (q.type === 'date' || (q.type === 'freetext' && (q.subtype === 'date' || q.subtype === 'daterange'))) {
+                        const dateMode = q.subtype === 'daterange' ? 'Rentang Tanggal (Start – End Date)' : 'Tanggal Tunggal (Date)';
+                        detailHtml = '<span class="text-body-sm text-light-on-surface-variant">Format: <strong class="font-semibold text-light-on-surface">' + escapeHtml(dateMode) + '</strong></span>';
+                    } else if (q.type === 'freetext') {
                         const subLabel = q.subtype === 'textarea' ? 'Paragraf Panjang'
                             : q.subtype === 'tel' ? 'Nomor HP / Telepon'
                             : q.subtype === 'email' ? 'Email'
                             : q.subtype === 'number' ? 'Angka'
-                            : q.subtype === 'daterange' ? 'Rentang Tanggal (Start – End)'
                             : 'Teks Singkat';
                         detailHtml = '<span class="text-body-sm text-light-on-surface-variant">Format: <strong class="font-semibold text-light-on-surface">' + escapeHtml(subLabel) + '</strong>' +
                             (q.placeholder ? ' · Placeholder: "' + escapeHtml(q.placeholder) + '"' : '') + '</span>';
@@ -341,14 +353,18 @@
                     const reqMark = q.required ? ' <span class="text-light-error">*</span>' : ' <span class="text-light-on-surface-variant font-normal text-body-sm">(Opsional)</span>';
                     let inputHtml = '';
 
-                    if (q.type === 'freetext') {
-                        if (q.subtype === 'textarea') {
-                            inputHtml = '<textarea rows="2" placeholder="' + escapeHtml(q.placeholder || 'Tulis jawaban...') + '" class="w-full rounded-lg border border-light-outline-variant/50 bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-brand-pink focus:ring-brand-pink"></textarea>';
-                        } else if (q.subtype === 'daterange') {
+                    if (q.type === 'date' || q.subtype === 'date' || q.subtype === 'daterange') {
+                        if (q.subtype === 'daterange') {
                             inputHtml = '<div class="grid grid-cols-2 gap-2">' +
                                 '<div class="flex flex-col gap-1"><span class="text-body-sm text-light-on-surface-variant">Tanggal Mulai</span><input type="date" class="w-full rounded-lg border border-light-outline-variant/50 bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-brand-pink focus:ring-brand-pink"></div>' +
                                 '<div class="flex flex-col gap-1"><span class="text-body-sm text-light-on-surface-variant">Tanggal Selesai</span><input type="date" class="w-full rounded-lg border border-light-outline-variant/50 bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-brand-pink focus:ring-brand-pink"></div>' +
                                 '</div>';
+                        } else {
+                            inputHtml = '<input type="date" class="w-full rounded-lg border border-light-outline-variant/50 bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface focus:border-brand-pink focus:ring-brand-pink">';
+                        }
+                    } else if (q.type === 'freetext') {
+                        if (q.subtype === 'textarea') {
+                            inputHtml = '<textarea rows="2" placeholder="' + escapeHtml(q.placeholder || 'Tulis jawaban...') + '" class="w-full rounded-lg border border-light-outline-variant/50 bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-brand-pink focus:ring-brand-pink"></textarea>';
                         } else {
                             const htmlType = ['tel', 'email', 'number'].includes(q.subtype) ? q.subtype : 'text';
                             inputHtml = '<input type="' + htmlType + '" placeholder="' + escapeHtml(q.placeholder || 'Tulis jawaban...') + '" class="w-full rounded-lg border border-light-outline-variant/50 bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-brand-pink focus:ring-brand-pink">';
@@ -415,7 +431,7 @@
                 const type = inputType.value;
                 optionsSection.hidden = type !== 'option';
                 fileSection.hidden = type !== 'file';
-                placeholderWrap.hidden = (type === 'option' && inputSubtype.value === 'radio') || (type === 'freetext' && inputSubtype.value === 'daterange');
+                placeholderWrap.hidden = type === 'date' || (type === 'option' && inputSubtype.value === 'radio');
 
                 if (type === 'freetext') {
                     subtypeWrap.hidden = false;
@@ -424,8 +440,12 @@
                         '<option value="textarea">Paragraf Panjang</option>' +
                         '<option value="tel">Nomor HP / Telepon</option>' +
                         '<option value="email">Email</option>' +
-                        '<option value="number">Angka</option>' +
-                        '<option value="daterange">Rentang Tanggal (Start – End)</option>';
+                        '<option value="number">Angka</option>';
+                } else if (type === 'date') {
+                    subtypeWrap.hidden = false;
+                    inputSubtype.innerHTML =
+                        '<option value="date">Tanggal Tunggal (Date)</option>' +
+                        '<option value="daterange">Rentang Tanggal (Start – End Date)</option>';
                 } else if (type === 'option') {
                     subtypeWrap.hidden = false;
                     inputSubtype.innerHTML =
@@ -463,7 +483,7 @@
 
                 modalTitleEl.textContent = editingIndex !== null ? 'Edit Pertanyaan #' + (editingIndex + 1) : 'Tambah Pertanyaan Baru';
                 inputLabel.value = item.label || '';
-                inputType.value = item.type || 'freetext';
+                inputType.value = (item.subtype === 'date' || item.subtype === 'daterange') ? 'date' : (item.type || 'freetext');
                 syncModalSections();
                 if (item.subtype && inputSubtype.querySelector('option[value="' + item.subtype + '"]')) {
                     inputSubtype.value = item.subtype;
@@ -474,7 +494,7 @@
                 renderModalOptions();
                 inputAccept.value = item.accept || '.pdf,.jpg,.jpeg,.png';
                 inputMaxSize.value = item.maxSizeMb || 2;
-                placeholderWrap.hidden = (inputType.value === 'option' && inputSubtype.value === 'radio') || (inputType.value === 'freetext' && inputSubtype.value === 'daterange');
+                placeholderWrap.hidden = inputType.value === 'date' || (inputType.value === 'option' && inputSubtype.value === 'radio');
 
                 modalEl.hidden = false;
                 inputLabel.focus();
@@ -487,7 +507,7 @@
 
             inputType.addEventListener('change', syncModalSections);
             inputSubtype.addEventListener('change', function () {
-                placeholderWrap.hidden = (inputType.value === 'option' && inputSubtype.value === 'radio') || (inputType.value === 'freetext' && inputSubtype.value === 'daterange');
+                placeholderWrap.hidden = inputType.value === 'date' || (inputType.value === 'option' && inputSubtype.value === 'radio');
             });
 
             btnAddOption.addEventListener('click', function () {

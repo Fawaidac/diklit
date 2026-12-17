@@ -17,7 +17,7 @@
         </div>
 
         <button id="btn-add-program" type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-pink-soft text-light-on-primary-container font-label text-label-md hover:bg-brand-pink-tint transition-colors">
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-brand-pink-soft text-light-on-primary-container font-label text-label-md hover:bg-brand-pink-tint transition-colors">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
             <span>Tambah Pelatihan</span>
         </button>
@@ -170,11 +170,11 @@
 
             <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/40">
                 <button id="btn-cancel-program-modal" type="button"
-                    class="px-4 py-2 rounded-full text-light-on-surface-variant font-label text-label-md hover:bg-light-background">
+                    class="px-4 py-2 rounded-md text-light-on-surface-variant font-label text-label-md hover:bg-light-background">
                     Batal
                 </button>
                 <button type="submit"
-                    class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-light-primary-container text-white font-label text-label-md hover:opacity-95">
+                    class="inline-flex items-center gap-1.5 px-5 py-2 rounded-md bg-light-primary-container text-white font-label text-label-md hover:opacity-95">
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
                     <span>Simpan Pelatihan</span>
                 </button>

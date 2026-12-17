@@ -28,6 +28,7 @@
                         class="w-full rounded-lg border border-light-outline-variant/70 bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface focus:border-brand-pink focus:ring-brand-pink">
                         <option value="freetext">Freetext (Isian Bebas)</option>
                         <option value="option">Opsi (Pilihan)</option>
+                        <option value="date">Tanggal (Date)</option>
                         <option value="file">File (Upload Berkas)</option>
                     </select>
                 </div>
@@ -84,11 +85,11 @@
 
             <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/40">
                 <button id="btn-cancel-modal" type="button"
-                    class="px-4 py-2 rounded-full text-light-on-surface-variant font-label text-label-md hover:bg-light-background">
+                    class="px-4 py-2 rounded-md text-light-on-surface-variant font-label text-label-md hover:bg-light-background">
                     Batal
                 </button>
                 <button type="submit"
-                    class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-light-primary-container text-white font-label text-label-md hover:opacity-95">
+                    class="inline-flex items-center gap-1.5 px-5 py-2 rounded-md bg-light-primary-container text-white font-label text-label-md hover:opacity-95">
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
                     <span>Simpan Pertanyaan</span>
                 </button>

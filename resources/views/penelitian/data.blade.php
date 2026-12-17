@@ -50,7 +50,7 @@
 
     <div class="animate-enter stagger-1 flex flex-wrap items-center gap-gutter-sm">
         <a href="{{ route('penelitian.pendaftaran') }}"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-primary-container text-white font-label text-label-md shadow-card transition-all duration-state-change hover:opacity-95 active:scale-95">
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-light-primary-container text-white font-label text-label-md shadow-card transition-all duration-state-change hover:opacity-95 active:scale-95">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">app_registration</span>
             <span>Atur Pertanyaan</span>
         </a>

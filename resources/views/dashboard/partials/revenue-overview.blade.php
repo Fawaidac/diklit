@@ -39,7 +39,7 @@
             <!-- Eye Visibility Toggle -->
             <button id="btn-toggle-visibility" type="button" aria-label="Sembunyikan nominal pendapatan"
                 aria-pressed="false"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-pink-soft border border-brand-pink-tint text-light-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-brand-pink-tint">
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-brand-pink-soft border border-brand-pink-tint text-light-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-brand-pink-tint">
                 <span id="icon-visibility" class="material-symbols-outlined text-title-md"
                     aria-hidden="true">visibility</span>
                 <span id="label-visibility" data-design-text-token="label-md">Sembunyikan</span>
@@ -48,13 +48,13 @@
             <!-- Period Segmented Toggle -->
             <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
                 <div role="tablist" aria-label="Periode pendapatan"
-                    class="inline-flex items-center p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant gap-1">
+                    class="inline-flex items-center p-1 rounded-lg bg-light-surface-container-low border border-light-outline-variant gap-1">
                     <button role="tab" id="period-month" aria-selected="true" tabindex="0"
-                        class="px-3 py-1.5 rounded-full bg-light-primary-container text-white font-label text-label-md transition-colors duration-state-change ease-state-change">
+                        class="px-3 py-1.5 rounded-md bg-light-primary-container text-white font-label text-label-md transition-colors duration-state-change ease-state-change">
                         <span data-design-text-token="label-md">Bulan ini</span>
                     </button>
                     <button role="tab" id="period-year" aria-selected="false" tabindex="-1"
-                        class="px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+                        class="px-3 py-1.5 rounded-md text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
                         <span data-design-text-token="label-md">Tahun ini</span>
                     </button>
                 </div>

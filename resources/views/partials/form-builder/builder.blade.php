@@ -22,7 +22,7 @@
     </header>
 
     <!-- Type Summary Strip -->
-    <div class="grid grid-cols-3 gap-gutter-sm">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
         <div class="rounded-lg bg-light-background px-3.5 py-2.5 flex items-center justify-between">
             <span class="font-body text-body-sm text-light-on-surface-variant">Freetext</span>
             <span id="summary-count-freetext" class="font-label text-label-lg text-light-on-surface tabular-nums">0</span>
@@ -30,6 +30,10 @@
         <div class="rounded-lg bg-light-background px-3.5 py-2.5 flex items-center justify-between">
             <span class="font-body text-body-sm text-light-on-surface-variant">Opsi</span>
             <span id="summary-count-option" class="font-label text-label-lg text-light-on-surface tabular-nums">0</span>
+        </div>
+        <div class="rounded-lg bg-light-background px-3.5 py-2.5 flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant">Tanggal</span>
+            <span id="summary-count-date" class="font-label text-label-lg text-light-on-surface tabular-nums">0</span>
         </div>
         <div class="rounded-lg bg-light-background px-3.5 py-2.5 flex items-center justify-between">
             <span class="font-body text-body-sm text-light-on-surface-variant">File</span>

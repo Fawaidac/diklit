@@ -150,6 +150,17 @@ class PublicRegistrationTest extends TestCase
                     'accept' => '',
                     'maxSizeMb' => 2,
                 ],
+                [
+                    'id' => 'custom-date',
+                    'label' => 'Tanggal Lahir Peserta',
+                    'type' => 'date',
+                    'subtype' => 'date',
+                    'required' => true,
+                    'placeholder' => '',
+                    'options' => [],
+                    'accept' => '',
+                    'maxSizeMb' => 2,
+                ],
             ],
         ];
 
@@ -164,6 +175,8 @@ class PublicRegistrationTest extends TestCase
 
         $this->get(route('public.pelatihan.form'))
             ->assertOk()
-            ->assertSee('Pertanyaan Khusus Diklit');
+            ->assertSee('Pertanyaan Khusus Diklit')
+            ->assertSee('Tanggal Lahir Peserta')
+            ->assertSee('type="date"', false);
     }
 }

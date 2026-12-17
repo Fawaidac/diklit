@@ -16,7 +16,7 @@
 
         <div class="flex items-center justify-end pt-gutter-sm border-t border-light-outline-variant/40">
             <button id="btn-ok-participant-modal" type="button"
-                class="px-5 py-2 rounded-full bg-light-primary-container text-white font-label text-label-md hover:opacity-95">
+                class="px-5 py-2 rounded-md bg-light-primary-container text-white font-label text-label-md hover:opacity-95">
                 Tutup
             </button>
         </div>

@@ -21,7 +21,7 @@ class MagangController extends Controller
             'module' => FormQuestion::MODULE_MAGANG,
             'moduleName' => 'Magang',
             'moduleIcon' => 'work_outline',
-            'storageKey' => 'diklit_magang_questions_v1',
+            'storageKey' => 'diklit_magang_questions_v2',
             'dataRoute' => route('magang.data'),
             'publicFormUrl' => route('public.magang.form'),
             'syncUrl' => route('form-builder.sync', FormQuestion::MODULE_MAGANG),
