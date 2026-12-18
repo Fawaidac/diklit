@@ -32,10 +32,10 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['username' => 'admin'],
             [
-                'name' => 'Achmad Fawaid',
+                'name' => 'Admin Diklit RSD dr. Soebandi',
                 'role' => User::ROLE_ADMIN,
                 'email' => 'admin@diklit.rsdsoebandi.id',
-                'password' => 'password',
+                'password' => 'soebandi',
             ]
         );
 
@@ -45,7 +45,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Direktur RSD dr. Soebandi',
                 'role' => User::ROLE_DIREKTUR,
                 'email' => 'direktur@diklit.rsdsoebandi.id',
-                'password' => 'password',
+                'password' => 'soebandi',
             ]
         );
     }
