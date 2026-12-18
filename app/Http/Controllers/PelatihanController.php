@@ -6,6 +6,7 @@ use App\Models\FormQuestion;
 use App\Models\Pelatihan;
 use App\Models\PelatihanRegistration;
 use App\Support\DiklitFormDefaults;
+use App\Support\RegistrationStatus;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
@@ -112,6 +113,7 @@ class PelatihanController extends Controller
     {
         $participants = $this->loadParticipantsFromDatabase() ?? [
             [
+                'id' => null,
                 'code' => 'PLT-2026-0210',
                 'training_name' => 'BTCLS (Basic Trauma Cardiac Life Support)',
                 'name' => 'Ns. Budi Santoso, S.Kep',
@@ -121,11 +123,14 @@ class PelatihanController extends Controller
                 'phone' => '085231004521',
                 'email' => 'budi.santoso@rsudkalisat.go.id',
                 'payment_proof_file' => 'bukti-btcls-budi.jpg',
+                'payment_proof_url' => null,
                 'payment_amount' => 1750000,
                 'registered_at' => '15 Des 2026',
                 'status' => 'Terverifikasi',
+                'status_note' => '',
             ],
             [
+                'id' => null,
                 'code' => 'PLT-2026-0209',
                 'training_name' => 'Pelatihan K3RS & Tanggap Darurat',
                 'name' => 'dr. Siti Rahmawati, M.Kes',
@@ -135,11 +140,14 @@ class PelatihanController extends Controller
                 'phone' => '081234987612',
                 'email' => 'siti.rahmawati@rsdsoebandi.id',
                 'payment_proof_file' => 'transfer-k3rs-siti.pdf',
+                'payment_proof_url' => null,
                 'payment_amount' => 1250000,
                 'registered_at' => '15 Des 2026',
-                'status' => 'Terverifikasi',
+                'status' => 'Sedang dalam Proses',
+                'status_note' => '',
             ],
             [
+                'id' => null,
                 'code' => 'PLT-2026-0208',
                 'training_name' => 'PPI Dasar (Pencegahan & Pengendalian Infeksi)',
                 'name' => 'Dewi Anggraini, A.Md.Kep',
@@ -149,11 +157,14 @@ class PelatihanController extends Controller
                 'phone' => '081336778890',
                 'email' => 'dewi.anggraini@gmail.com',
                 'payment_proof_file' => 'kwitansi-ppi-dewi.jpg',
+                'payment_proof_url' => null,
                 'payment_amount' => 950000,
                 'registered_at' => '14 Des 2026',
                 'status' => 'Menunggu',
+                'status_note' => '',
             ],
             [
+                'id' => null,
                 'code' => 'PLT-2026-0207',
                 'training_name' => 'Manajemen Mutu & Keselamatan Pasien',
                 'name' => 'dr. Hendra Wijaya, Sp.PD',
@@ -163,9 +174,11 @@ class PelatihanController extends Controller
                 'phone' => '081135889900',
                 'email' => 'hendra.wijaya@rsdsoebandi.id',
                 'payment_proof_file' => 'spj-mutu-hendra.pdf',
+                'payment_proof_url' => null,
                 'payment_amount' => 1500000,
                 'registered_at' => '13 Des 2026',
                 'status' => 'Selesai',
+                'status_note' => '',
             ],
         ];
 
@@ -175,7 +188,7 @@ class PelatihanController extends Controller
             'Manajemen Mutu & Keselamatan Pasien',
             'PPI Dasar (Pencegahan & Pengendalian Infeksi)',
         ];
-        $statuses = ['Terverifikasi', 'Menunggu', 'Selesai', 'Ditolak'];
+        $statuses = RegistrationStatus::all();
 
         return view('pelatihan.data', compact('participants', 'trainings', 'statuses'));
     }

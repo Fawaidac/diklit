@@ -18,6 +18,7 @@ class FormQuestion extends Model
         'type',
         'subtype',
         'is_required',
+        'is_locked',
         'placeholder',
         'options',
         'accept',
@@ -29,6 +30,7 @@ class FormQuestion extends Model
     {
         return [
             'is_required' => 'boolean',
+            'is_locked' => 'boolean',
             'options' => 'array',
             'max_size_mb' => 'integer',
             'sort_order' => 'integer',
@@ -53,6 +55,7 @@ class FormQuestion extends Model
             'type' => $this->type,
             'subtype' => $this->subtype,
             'required' => $this->is_required,
+            'locked' => $this->is_locked,
             'placeholder' => $this->placeholder ?? '',
             'options' => $this->options ?? [],
             'accept' => $this->accept ?? '',

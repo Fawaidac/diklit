@@ -48,7 +48,7 @@
                     <th class="py-2.5 px-3 text-right font-label text-body-sm font-medium text-light-on-surface-variant whitespace-nowrap">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-light-outline-variant/40">
+            <tbody id="program-periods-tbody" class="divide-y divide-light-outline-variant/40">
                 @foreach ($programs as $prog)
                     @php
                         $statusBadge = match ($prog['status']) {
@@ -58,7 +58,7 @@
                             default => 'bg-light-background text-light-on-surface-variant',
                         };
                     @endphp
-                    <tr class="transition-colors hover:bg-light-background/70">
+                    <tr data-program-row="" class="transition-colors hover:bg-light-background/70">
                         <td class="py-3 px-3">
                             <div class="flex flex-col">
                                 <span class="font-label text-label-md text-light-on-surface">{{ $prog['name'] }}</span>
@@ -104,6 +104,26 @@
             </tbody>
         </table>
     </div>
+
+    <!-- Pagination Footer (5 items per page) -->
+    <footer id="program-periods-pagination"
+        class="flex flex-wrap items-center justify-between gap-gutter-md pt-3 border-t border-light-outline-variant/40">
+        <span id="program-periods-info" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            Menampilkan 1&ndash;{{ min(5, count($programs)) }} dari {{ count($programs) }} pelatihan
+        </span>
+
+        <div class="flex items-center gap-1.5">
+            <button id="btn-prog-prev" type="button" aria-label="Halaman pelatihan sebelumnya"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface hover:bg-brand-pink-soft hover:text-light-primary disabled:opacity-35 disabled:pointer-events-none">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <div id="program-periods-pages" class="flex items-center gap-1"></div>
+            <button id="btn-prog-next" type="button" aria-label="Halaman pelatihan berikutnya"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface hover:bg-brand-pink-soft hover:text-light-primary disabled:opacity-35 disabled:pointer-events-none">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+        </div>
+    </footer>
 </section>
 
 <!-- Modal: Add / Edit Program Periode Pelatihan -->
@@ -247,6 +267,72 @@
                     } catch (e) {}
                 });
             });
+
+            // Pagination (5 per page)
+            const PER_PAGE = 5;
+            const rows = Array.from(document.querySelectorAll('#program-periods-tbody tr[data-program-row]'));
+            const infoEl = document.getElementById('program-periods-info');
+            const pagesEl = document.getElementById('program-periods-pages');
+            const prevBtn = document.getElementById('btn-prog-prev');
+            const nextBtn = document.getElementById('btn-prog-next');
+            let currentPage = 1;
+
+            function renderProgramPage() {
+                const total = rows.length;
+                const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+                if (currentPage > totalPages) currentPage = totalPages;
+
+                const start = (currentPage - 1) * PER_PAGE;
+                const end = start + PER_PAGE;
+
+                rows.forEach(function (tr, idx) {
+                    tr.hidden = idx < start || idx >= end;
+                });
+
+                const fromNum = total === 0 ? 0 : start + 1;
+                const toNum = Math.min(end, total);
+                if (infoEl) {
+                    infoEl.textContent = 'Menampilkan ' + fromNum + '–' + toNum + ' dari ' + total + ' pelatihan';
+                }
+
+                if (pagesEl) {
+                    pagesEl.innerHTML = '';
+                    for (let p = 1; p <= totalPages; p++) {
+                        const pageBtn = document.createElement('button');
+                        pageBtn.type = 'button';
+                        pageBtn.textContent = String(p);
+                        pageBtn.setAttribute('aria-label', 'Halaman ' + p);
+                        pageBtn.className = p === currentPage
+                            ? 'inline-flex items-center justify-center min-w-[32px] h-8 px-2.5 rounded-md bg-light-primary-container text-white font-label text-body-sm tabular-nums'
+                            : 'inline-flex items-center justify-center min-w-[32px] h-8 px-2.5 rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface font-label text-body-sm tabular-nums hover:bg-brand-pink-soft hover:text-light-primary';
+                        pageBtn.addEventListener('click', function () {
+                            currentPage = p;
+                            renderProgramPage();
+                        });
+                        pagesEl.appendChild(pageBtn);
+                    }
+                }
+
+                if (prevBtn) prevBtn.disabled = currentPage <= 1;
+                if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+            }
+
+            prevBtn?.addEventListener('click', function () {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderProgramPage();
+                }
+            });
+
+            nextBtn?.addEventListener('click', function () {
+                const totalPages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderProgramPage();
+                }
+            });
+
+            renderProgramPage();
         })();
     </script>
 @endpush

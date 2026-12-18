@@ -120,12 +120,25 @@
                         const parsed = JSON.parse(saved);
                         if (Array.isArray(parsed)) {
                             const defaultMap = new Map(DEFAULT_QUESTIONS.map(function (q) { return [q.id, q]; }));
-                            return parsed.map(function (q) {
-                                if (q.id === 'plt-1' && defaultMap.has('plt-1')) {
-                                    q.options = clone(defaultMap.get('plt-1').options);
+                            const merged = parsed.map(function (q) {
+                                const def = defaultMap.get(q.id);
+                                if (q.id === 'plt-1' && def) {
+                                    q.options = clone(def.options);
+                                }
+                                if (def && def.locked) {
+                                    q.locked = true;
+                                    q.required = true;
+                                    q.type = def.type;
+                                    q.subtype = def.subtype;
                                 }
                                 return q;
                             });
+                            DEFAULT_QUESTIONS.forEach(function (def) {
+                                if (def.locked && !merged.some(function (m) { return m.id === def.id; })) {
+                                    merged.push(clone(def));
+                                }
+                            });
+                            return merged;
                         }
                     }
                 } catch (e) {
@@ -270,13 +283,16 @@
                                             '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">' + meta.icon + '</span>' +
                                             escapeHtml(meta.label) +
                                         '</span>' +
-                                        '<button type="button" data-action="toggle-required" data-index="' + index + '" title="Klik untuk ubah status wajib"' +
-                                            ' class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm transition-colors ' +
+                                        '<button type="button" data-action="toggle-required" data-index="' + index + '" ' + (q.locked ? 'disabled' : '') + ' title="' + (q.locked ? 'Wajib & terkunci (untuk notifikasi email)' : 'Klik untuk ubah status wajib') + '"' +
+                                            ' class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-label-sm transition-colors ' +
                                             (q.required
                                                 ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'
-                                                : 'bg-light-surface-container-lowest text-light-on-surface-variant') + '">' +
+                                                : 'bg-light-surface-container-lowest text-light-on-surface-variant') +
+                                            (q.locked ? ' cursor-not-allowed' : '') + '">' +
+                                            (q.locked ? '<span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock</span>' : '') +
                                             (q.required ? 'Wajib' : 'Opsional') +
                                         '</button>' +
+                                        (q.locked ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">verified_user</span>Terkunci</span>' : '') +
                                     '</div>' +
                                     '<h3 class="font-title text-title-md text-light-on-surface leading-snug">' + escapeHtml(q.label) + '</h3>' +
                                     '<div class="pt-0.5">' + detailHtml + '</div>' +
@@ -295,10 +311,15 @@
                                     ' class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface-variant transition-colors hover:bg-brand-pink-soft hover:text-light-primary">' +
                                     '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>' +
                                 '</button>' +
-                                '<button type="button" data-action="delete" data-index="' + index + '" title="Hapus pertanyaan" aria-label="Hapus pertanyaan"' +
-                                    ' class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface-variant transition-colors hover:bg-light-error-container hover:text-light-error">' +
-                                    '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>' +
-                                '</button>' +
+                                (q.locked
+                                    ? '<button type="button" disabled title="Pertanyaan Email wajib terkunci dan tidak dapat dihapus" aria-label="Terkunci"' +
+                                        ' class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest/60 text-light-outline cursor-not-allowed opacity-60">' +
+                                        '<span class="material-symbols-outlined text-[17px]" aria-hidden="true">lock</span>' +
+                                      '</button>'
+                                    : '<button type="button" data-action="delete" data-index="' + index + '" title="Hapus pertanyaan" aria-label="Hapus pertanyaan"' +
+                                        ' class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface-variant transition-colors hover:bg-light-error-container hover:text-light-error">' +
+                                        '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>' +
+                                      '</button>') +
                             '</div>' +
                         '</div>';
 
@@ -414,12 +435,20 @@
                 } else if (action === 'move-down') {
                     moveQuestion(idx, idx + 1);
                 } else if (action === 'toggle-required') {
+                    if (questions[idx].locked) {
+                        showToast('Pertanyaan Email wajib diisi dan tidak dapat diubah menjadi opsional.');
+                        return;
+                    }
                     questions[idx].required = !questions[idx].required;
                     persistQuestions();
                     renderAll();
                 } else if (action === 'edit') {
                     openModal(idx);
                 } else if (action === 'delete') {
+                    if (questions[idx].locked) {
+                        showToast('Pertanyaan Email terkunci dan tidak dapat dihapus.');
+                        return;
+                    }
                     const removed = questions.splice(idx, 1)[0];
                     persistQuestions();
                     renderAll();
@@ -481,6 +510,7 @@
                     maxSizeMb: 2,
                 };
 
+                const isLocked = Boolean(item.locked);
                 modalTitleEl.textContent = editingIndex !== null ? 'Edit Pertanyaan #' + (editingIndex + 1) : 'Tambah Pertanyaan Baru';
                 inputLabel.value = item.label || '';
                 inputType.value = (item.subtype === 'date' || item.subtype === 'daterange') ? 'date' : (item.type || 'freetext');
@@ -489,7 +519,12 @@
                     inputSubtype.value = item.subtype;
                 }
                 inputPlaceholder.value = item.placeholder || '';
-                inputRequired.checked = Boolean(item.required);
+                inputRequired.checked = isLocked ? true : Boolean(item.required);
+                inputType.disabled = isLocked;
+                inputSubtype.disabled = isLocked;
+                inputRequired.disabled = isLocked;
+                const lockNoteEl = document.getElementById('q-lock-note');
+                if (lockNoteEl) lockNoteEl.hidden = !isLocked;
                 modalOptions = clone(item.options && item.options.length ? item.options : ['Opsi 1', 'Opsi 2']);
                 renderModalOptions();
                 inputAccept.value = item.accept || '.pdf,.jpg,.jpeg,.png';
@@ -543,13 +578,16 @@
                 const label = inputLabel.value.trim();
                 if (!label) return;
 
-                const type = inputType.value;
+                const existing = editingIndex !== null ? questions[editingIndex] : null;
+                const isLocked = Boolean(existing && existing.locked);
+                const type = isLocked ? existing.type : inputType.value;
                 const payload = {
-                    id: editingIndex !== null ? questions[editingIndex].id : 'q-' + Date.now(),
+                    id: existing ? existing.id : 'q-' + Date.now(),
                     label: label,
                     type: type,
-                    subtype: type === 'file' ? 'file' : inputSubtype.value,
-                    required: inputRequired.checked,
+                    subtype: isLocked ? existing.subtype : (type === 'file' ? 'file' : inputSubtype.value),
+                    required: isLocked ? true : inputRequired.checked,
+                    locked: isLocked,
                     placeholder: inputPlaceholder.value.trim(),
                     options: type === 'option' ? modalOptions.map(function (o) { return o.trim(); }).filter(Boolean) : [],
                     accept: type === 'file' ? (inputAccept.value.trim() || '.pdf,.jpg,.png') : '',

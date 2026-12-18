@@ -173,21 +173,34 @@
                                         @endif
                                     @endif
                                 @elseif ($q['type'] === 'file')
+                                    @php
+                                        $maxMb = min(2, max(1, (int) ($q['maxSizeMb'] ?? 2)));
+                                    @endphp
                                     <label for="field-{{ $qKey }}"
-                                        class="flex flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-brand-pink-tint bg-light-background/80 px-4 py-5 text-center cursor-pointer hover:bg-brand-pink-soft/50 hover:border-brand-pink transition-colors">
+                                        class="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-brand-pink-tint bg-light-background/80 px-4 py-5 text-center cursor-pointer hover:bg-brand-pink-soft/50 hover:border-brand-pink transition-colors">
                                         <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">cloud_upload</span>
                                         <span data-file-label="{{ $qKey }}" class="font-label text-label-md text-light-on-surface">
                                             {{ ! empty($q['placeholder']) ? $q['placeholder'] : 'Pilih file untuk diunggah' }}
                                         </span>
                                         <span class="text-body-sm text-light-on-surface-variant">
-                                            {{ ! empty($q['accept']) ? $q['accept'] : '.jpg,.jpeg,.png,.pdf' }} &middot; Maks. {{ $q['maxSizeMb'] ?? 2 }} MB
+                                            {{ ! empty($q['accept']) ? $q['accept'] : '.jpg,.jpeg,.png,.pdf' }} &middot; Maks. {{ $maxMb }} MB (gambar otomatis dikompres ~50%)
                                         </span>
                                         <input id="field-{{ $qKey }}" type="file" name="{{ $fieldName }}"
                                             accept="{{ ! empty($q['accept']) ? $q['accept'] : '.jpg,.jpeg,.png,.pdf' }}"
                                             {{ $isRequired ? 'required' : '' }}
                                             data-file-input="{{ $qKey }}"
+                                            data-max-mb="{{ $maxMb }}"
+                                            data-default-label="{{ ! empty($q['placeholder']) ? $q['placeholder'] : 'Pilih file untuk diunggah' }}"
                                             class="sr-only">
                                     </label>
+                                    <div data-file-preview="{{ $qKey }}" hidden="" class="mt-1 rounded-lg bg-light-background p-2.5 flex items-center gap-3">
+                                        <img data-file-thumb="{{ $qKey }}" src="" alt="Pratinjau berkas" hidden="" class="w-12 h-12 rounded-md object-cover shrink-0">
+                                        <div class="flex flex-col min-w-0 flex-1">
+                                            <span data-file-name="{{ $qKey }}" class="font-label text-label-sm text-light-on-surface truncate"></span>
+                                            <span data-file-meta="{{ $qKey }}" class="font-body text-body-sm text-emerald-600 dark:text-emerald-400"></span>
+                                        </div>
+                                    </div>
+                                    <span data-file-error="{{ $qKey }}" hidden="" class="font-body text-body-sm text-light-error"></span>
                                 @endif
 
                                 @error($errorKey)
@@ -216,12 +229,68 @@
 @push('scripts')
     <script>
         (function () {
+            function formatFileSize(bytes) {
+                if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+                return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+            }
+
             document.querySelectorAll('input[data-file-input]').forEach(function (input) {
                 input.addEventListener('change', function () {
                     const key = input.getAttribute('data-file-input');
+                    const maxMb = parseFloat(input.getAttribute('data-max-mb') || '2');
+                    const maxBytes = maxMb * 1024 * 1024;
+                    const defaultLabel = input.getAttribute('data-default-label') || 'Pilih file untuk diunggah';
+
                     const labelEl = document.querySelector('[data-file-label="' + key + '"]');
-                    if (labelEl && input.files && input.files.length > 0) {
-                        labelEl.textContent = input.files[0].name;
+                    const previewBox = document.querySelector('[data-file-preview="' + key + '"]');
+                    const thumbEl = document.querySelector('[data-file-thumb="' + key + '"]');
+                    const nameEl = document.querySelector('[data-file-name="' + key + '"]');
+                    const metaEl = document.querySelector('[data-file-meta="' + key + '"]');
+                    const errorEl = document.querySelector('[data-file-error="' + key + '"]');
+
+                    if (errorEl) {
+                        errorEl.hidden = true;
+                        errorEl.textContent = '';
+                    }
+
+                    if (!input.files || input.files.length === 0) {
+                        if (labelEl) labelEl.textContent = defaultLabel;
+                        if (previewBox) previewBox.hidden = true;
+                        return;
+                    }
+
+                    const file = input.files[0];
+
+                    if (file.size > maxBytes) {
+                        input.value = '';
+                        if (labelEl) labelEl.textContent = defaultLabel;
+                        if (previewBox) previewBox.hidden = true;
+                        if (errorEl) {
+                            errorEl.textContent = 'Ukuran file "' + file.name + '" (' + formatFileSize(file.size) + ') melebihi batas maksimal ' + maxMb + ' MB.';
+                            errorEl.hidden = false;
+                        }
+                        return;
+                    }
+
+                    if (labelEl) labelEl.textContent = file.name;
+                    if (previewBox) previewBox.hidden = false;
+                    if (nameEl) nameEl.textContent = file.name;
+
+                    const isImage = file.type && file.type.startsWith('image/');
+                    if (metaEl) {
+                        metaEl.textContent = formatFileSize(file.size) + (isImage ? ' · Siap dikompres ~50% saat dikirim' : ' · Siap diunggah');
+                    }
+
+                    if (thumbEl) {
+                        if (isImage) {
+                            const objectUrl = URL.createObjectURL(file);
+                            thumbEl.src = objectUrl;
+                            thumbEl.hidden = false;
+                            thumbEl.onload = function () { URL.revokeObjectURL(objectUrl); };
+                        } else {
+                            thumbEl.hidden = true;
+                            thumbEl.removeAttribute('src');
+                        }
                     }
                 });
             });

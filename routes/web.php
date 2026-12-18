@@ -6,6 +6,7 @@ use App\Http\Controllers\MagangController;
 use App\Http\Controllers\PelatihanController;
 use App\Http\Controllers\PenelitianController;
 use App\Http\Controllers\PublicRegistrationController;
+use App\Http\Controllers\RegistrationStatusController;
 use App\Models\FormQuestion;
 use Illuminate\Support\Facades\Route;
 
@@ -41,6 +42,9 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->group(function () {
         Route::post('/form-builder/{module}/questions', [PublicRegistrationController::class, 'syncQuestions'])
             ->name('form-builder.sync');
+
+        Route::patch('/registrations/{module}/{id}/status', [RegistrationStatusController::class, 'update'])
+            ->name('registrations.status.update');
 
         Route::prefix('pelatihan')->name('pelatihan.')->group(function () {
             Route::get('/pendaftaran', [PelatihanController::class, 'pendaftaran'])->name('pendaftaran');

@@ -83,6 +83,11 @@
                 <span class="font-label text-label-md text-light-on-surface">Pertanyaan wajib diisi oleh pendaftar</span>
             </label>
 
+            <div id="q-lock-note" hidden="" class="rounded-lg bg-brand-pink-soft px-3.5 py-2.5 text-body-sm text-light-on-primary-container flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">lock</span>
+                <span>Field Email terkunci wajib karena digunakan untuk mengirim notifikasi verifikasi &amp; penolakan.</span>
+            </div>
+
             <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/40">
                 <button id="btn-cancel-modal" type="button"
                     class="px-4 py-2 rounded-md text-light-on-surface-variant font-label text-label-md hover:bg-light-background">

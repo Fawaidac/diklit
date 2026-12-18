@@ -29,7 +29,63 @@ class DiklitFormDefaults
             $questions = self::applyActiveTrainingOptions($questions);
         }
 
-        return $questions;
+        return self::ensureLockedEmailQuestion($module, $questions);
+    }
+
+    public static function lockedEmailKey(string $module): string
+    {
+        return match ($module) {
+            FormQuestion::MODULE_PELATIHAN => 'plt-7',
+            FormQuestion::MODULE_MAGANG => 'mg-email',
+            FormQuestion::MODULE_PENELITIAN => 'pnl-email',
+            default => 'email',
+        };
+    }
+
+    /**
+     * Guarantee every module contains its required, locked Email question.
+     *
+     * @param  array<int, array<string, mixed>>  $questions
+     * @return array<int, array<string, mixed>>
+     */
+    public static function ensureLockedEmailQuestion(string $module, array $questions): array
+    {
+        $lockedKey = self::lockedEmailKey($module);
+        $found = false;
+
+        foreach ($questions as &$q) {
+            $isLockedEmail = ($q['id'] ?? null) === $lockedKey
+                || (! empty($q['locked']) && ($q['subtype'] ?? '') === 'email');
+
+            if ($isLockedEmail) {
+                $q['id'] = $lockedKey;
+                $q['type'] = 'freetext';
+                $q['subtype'] = 'email';
+                $q['required'] = true;
+                $q['locked'] = true;
+                $found = true;
+            } else {
+                $q['locked'] = (bool) ($q['locked'] ?? false);
+            }
+        }
+        unset($q);
+
+        if (! $found) {
+            $questions[] = [
+                'id' => $lockedKey,
+                'label' => 'Email',
+                'type' => 'freetext',
+                'subtype' => 'email',
+                'required' => true,
+                'locked' => true,
+                'placeholder' => 'Contoh: nama@email.com',
+                'options' => [],
+                'accept' => '',
+                'maxSizeMb' => 2,
+            ];
+        }
+
+        return array_values($questions);
     }
 
     /**
@@ -143,6 +199,7 @@ class DiklitFormDefaults
                     'type' => 'freetext',
                     'subtype' => 'email',
                     'required' => true,
+                    'locked' => true,
                     'placeholder' => 'Contoh: nama@email.com',
                     'options' => [],
                     'accept' => '',
@@ -190,6 +247,18 @@ class DiklitFormDefaults
                     'subtype' => 'text',
                     'required' => true,
                     'placeholder' => 'Contoh: Universitas Jember / SMK Kesehatan / Mandiri',
+                    'options' => [],
+                    'accept' => '',
+                    'maxSizeMb' => 2,
+                ],
+                [
+                    'id' => 'mg-email',
+                    'label' => 'Email',
+                    'type' => 'freetext',
+                    'subtype' => 'email',
+                    'required' => true,
+                    'locked' => true,
+                    'placeholder' => 'Contoh: nama@email.com',
                     'options' => [],
                     'accept' => '',
                     'maxSizeMb' => 2,
@@ -276,6 +345,18 @@ class DiklitFormDefaults
                     'subtype' => 'tel',
                     'required' => true,
                     'placeholder' => 'Contoh: 081234567890',
+                    'options' => [],
+                    'accept' => '',
+                    'maxSizeMb' => 2,
+                ],
+                [
+                    'id' => 'pnl-email',
+                    'label' => 'Email',
+                    'type' => 'freetext',
+                    'subtype' => 'email',
+                    'required' => true,
+                    'locked' => true,
+                    'placeholder' => 'Contoh: nama@email.com',
                     'options' => [],
                     'accept' => '',
                     'maxSizeMb' => 2,

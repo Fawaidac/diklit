@@ -74,6 +74,7 @@ class PublicRegistrationTest extends TestCase
     {
         $response = $this->post(route('public.magang.store'), [
             'answers' => [
+                'mg-email' => 'aulia@example.com',
                 'mg-1' => 'Aulia Rahman Hakim',
                 'mg-2' => 'Universitas Jember',
                 'mg-3' => 'Rekam Medis & PDE',
@@ -89,9 +90,11 @@ class PublicRegistrationTest extends TestCase
 
         $this->assertDatabaseHas('magang_registrations', [
             'name' => 'Aulia Rahman Hakim',
+            'email' => 'aulia@example.com',
             'institution_origin' => 'Universitas Jember',
             'target_location' => 'Rekam Medis & PDE',
             'fee' => 450000,
+            'status' => 'Menunggu',
         ]);
         $this->assertSame(1, MagangRegistration::count());
     }
@@ -102,6 +105,7 @@ class PublicRegistrationTest extends TestCase
 
         $response = $this->post(route('public.penelitian.store'), [
             'answers' => [
+                'pnl-email' => 'rizky@example.com',
                 'pnl-1' => 'Rizky Pratama Putra',
                 'pnl-2' => '082245671234',
                 'pnl-3' => 'Universitas Jember',
@@ -122,9 +126,11 @@ class PublicRegistrationTest extends TestCase
 
         $this->assertDatabaseHas('penelitian_registrations', [
             'name' => 'Rizky Pratama Putra',
+            'email' => 'rizky@example.com',
             'institution_type' => 'Akademisi',
             'research_type' => 'Kuantitatif',
             'satisfaction_score' => 3,
+            'status' => 'Menunggu',
         ]);
 
         $record = PenelitianRegistration::firstOrFail();
@@ -177,6 +183,14 @@ class PublicRegistrationTest extends TestCase
             ->assertOk()
             ->assertSee('Pertanyaan Khusus Diklit')
             ->assertSee('Tanggal Lahir Peserta')
-            ->assertSee('type="date"', false);
+            ->assertSee('type="date"', false)
+            ->assertSee('Email');
+
+        $this->assertDatabaseHas('form_questions', [
+            'module' => FormQuestion::MODULE_PELATIHAN,
+            'question_key' => 'plt-7',
+            'is_required' => true,
+            'is_locked' => true,
+        ]);
     }
 }

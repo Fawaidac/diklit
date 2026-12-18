@@ -134,6 +134,12 @@ class PelatihanPeriodTest extends TestCase
             'is_active' => 1,
         ])->assertRedirect(route('pelatihan.pendaftaran'));
 
+        // Verify pagination controls render on Pendaftaran Pelatihan
+        $this->actingAs($admin)->get(route('pelatihan.pendaftaran'))
+            ->assertOk()
+            ->assertSee('program-periods-pagination')
+            ->assertSee('const PER_PAGE = 5;', false);
+
         // Now visible in public dropdown
         $this->get(route('public.pelatihan.form'))
             ->assertOk()

@@ -8,6 +8,7 @@ use App\Models\Pelatihan;
 use App\Models\PelatihanRegistration;
 use App\Models\PenelitianRegistration;
 use App\Support\DiklitFormDefaults;
+use App\Support\ImageCompressor;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\QueryException;
@@ -42,7 +43,10 @@ class PublicRegistrationController extends Controller
         $questions = DiklitFormDefaults::resolveQuestions($module);
 
         [$rules, $attributes] = $this->buildValidationRules($questions);
-        $validated = $request->validate($rules, [], $attributes);
+        $validated = $request->validate($rules, [
+            'answers.*.max' => 'Ukuran berkas :attribute maksimal 2 MB.',
+            'answers.*.mimes' => 'Format berkas :attribute tidak didukung.',
+        ], $attributes);
         $answers = $validated['answers'] ?? [];
 
         try {
@@ -81,6 +85,7 @@ class PublicRegistrationController extends Controller
             'questions.*.type' => ['required', Rule::in(['freetext', 'option', 'date', 'file'])],
             'questions.*.subtype' => ['required', 'string', 'max:32'],
             'questions.*.required' => ['required', 'boolean'],
+            'questions.*.locked' => ['nullable', 'boolean'],
             'questions.*.placeholder' => ['nullable', 'string', 'max:255'],
             'questions.*.options' => ['nullable', 'array'],
             'questions.*.options.*' => ['string', 'max:255'],
@@ -88,11 +93,13 @@ class PublicRegistrationController extends Controller
             'questions.*.maxSizeMb' => ['nullable', 'integer', 'min:1', 'max:20'],
         ]);
 
+        $sanitizedQuestions = DiklitFormDefaults::ensureLockedEmailQuestion($module, $validated['questions']);
+
         try {
-            DB::transaction(function () use ($module, $validated) {
+            DB::transaction(function () use ($module, $sanitizedQuestions) {
                 $keptKeys = [];
 
-                foreach ($validated['questions'] as $index => $item) {
+                foreach ($sanitizedQuestions as $index => $item) {
                     $keptKeys[] = $item['id'];
                     FormQuestion::updateOrCreate(
                         ['module' => $module, 'question_key' => $item['id']],
@@ -101,6 +108,7 @@ class PublicRegistrationController extends Controller
                             'type' => $item['type'],
                             'subtype' => $item['subtype'],
                             'is_required' => (bool) $item['required'],
+                            'is_locked' => (bool) ($item['locked'] ?? false),
                             'placeholder' => $item['placeholder'] ?? null,
                             'options' => $item['options'] ?? [],
                             'accept' => $item['accept'] ?? null,
@@ -143,7 +151,8 @@ class PublicRegistrationController extends Controller
             $attributes["answers.$key"] = $q['label'];
 
             if ($q['type'] === 'file') {
-                $maxKb = ((int) ($q['maxSizeMb'] ?? 2)) * 1024;
+                $maxMb = min(2, max(1, (int) ($q['maxSizeMb'] ?? 2)));
+                $maxKb = $maxMb * 1024;
                 $mimes = $this->parseMimes($q['accept'] ?? '.jpg,.jpeg,.png,.pdf');
                 $rules["answers.$key"] = array_filter([
                     $reqRule,
@@ -230,6 +239,7 @@ class PublicRegistrationController extends Controller
     {
         $name = (string) ($answers['mg-1'] ?? $this->findAnswerByLabel($questions, $answers, 'Nama') ?? 'Peserta');
         $institutionOrigin = (string) ($answers['mg-2'] ?? $this->findAnswerByLabel($questions, $answers, 'Instansi') ?? '-');
+        $email = (string) ($answers['mg-email'] ?? $this->findAnswerByLabel($questions, $answers, 'Email') ?? '');
         $targetLocation = (string) ($answers['mg-3'] ?? $this->findAnswerByLabel($questions, $answers, 'Lokasi') ?? '-');
         $dateRange = is_array($answers['mg-4'] ?? null) ? $answers['mg-4'] : [];
         $startDate = ! empty($dateRange['start']) ? Carbon::parse($dateRange['start'])->toDateString() : now()->toDateString();
@@ -244,13 +254,14 @@ class PublicRegistrationController extends Controller
             'code' => $code,
             'name' => $name,
             'institution_origin' => $institutionOrigin,
+            'email' => $email,
             'target_location' => $targetLocation,
             'start_date' => $startDate,
             'end_date' => $endDate,
             'duration' => $duration,
             'fee' => $fee,
             'notes' => $notes !== '' ? $notes : null,
-            'extra_answers' => $this->collectExtraAnswers(request(), $questions, $answers, ['mg-1', 'mg-2', 'mg-3', 'mg-4', 'mg-5', 'mg-6', 'mg-7'], 'magang'),
+            'extra_answers' => $this->collectExtraAnswers(request(), $questions, $answers, ['mg-1', 'mg-2', 'mg-email', 'mg-3', 'mg-4', 'mg-5', 'mg-6', 'mg-7'], 'magang'),
             'status' => 'Menunggu',
         ]);
 
@@ -266,6 +277,7 @@ class PublicRegistrationController extends Controller
     {
         $name = (string) ($answers['pnl-1'] ?? $this->findAnswerByLabel($questions, $answers, 'Nama') ?? 'Peneliti');
         $phone = (string) ($answers['pnl-2'] ?? $this->findAnswerByLabel($questions, $answers, 'Nomor HP') ?? '-');
+        $email = (string) ($answers['pnl-email'] ?? $this->findAnswerByLabel($questions, $answers, 'Email') ?? '');
         $instOrigin = (string) ($answers['pnl-3'] ?? $this->findAnswerByLabel($questions, $answers, 'Asal Institusi') ?? '-');
         $instType = (string) ($answers['pnl-4'] ?? $this->findAnswerByLabel($questions, $answers, 'Institusi Peneliti') ?? 'Akademisi');
         $resType = (string) ($answers['pnl-5'] ?? $this->findAnswerByLabel($questions, $answers, 'Jenis Penelitian') ?? 'Kuantitatif');
@@ -283,6 +295,7 @@ class PublicRegistrationController extends Controller
             'code' => $code,
             'name' => $name,
             'phone' => $phone,
+            'email' => $email,
             'institution_origin' => $instOrigin,
             'institution_type' => $instType,
             'research_type' => $resType,
@@ -294,7 +307,7 @@ class PublicRegistrationController extends Controller
             'social_proof_path' => $socialPath,
             'payment_proof_path' => $paymentPath,
             'payment_amount' => 0,
-            'extra_answers' => $this->collectExtraAnswers($request, $questions, $answers, ['pnl-1', 'pnl-2', 'pnl-3', 'pnl-4', 'pnl-5', 'pnl-6', 'pnl-7', 'pnl-8', 'pnl-9', 'pnl-10', 'pnl-11', 'pnl-12'], 'penelitian'),
+            'extra_answers' => $this->collectExtraAnswers($request, $questions, $answers, ['pnl-1', 'pnl-2', 'pnl-email', 'pnl-3', 'pnl-4', 'pnl-5', 'pnl-6', 'pnl-7', 'pnl-8', 'pnl-9', 'pnl-10', 'pnl-11', 'pnl-12'], 'penelitian'),
             'status' => 'Menunggu',
             'registered_at' => now(),
         ]);
@@ -310,7 +323,7 @@ class PublicRegistrationController extends Controller
             return null;
         }
 
-        return $file->store('registrations/' . $module, 'public');
+        return ImageCompressor::store($file, 'registrations/' . $module, 'public');
     }
 
     /**

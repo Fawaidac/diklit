@@ -5,7 +5,7 @@
         <div>
             <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 font-label text-label-sm text-white">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>Diklit · RSD dr. Soebandi Jember</span>
+                <span>Bidang Diklit &middot; RSD dr. Soebandi Jember</span>
             </span>
         </div>
 
@@ -19,43 +19,59 @@
             </p>
         </div>
 
-        <!-- Feature Highlights -->
-        <div class="flex flex-col gap-4 pt-1">
-            <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/15 flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">model_training</span>
-                </div>
-                <div class="flex flex-col gap-0.5">
-                    <h2 class="font-label text-label-lg text-white">Pelatihan &amp; Sertifikasi SDM</h2>
-                    <p class="font-body text-body-sm text-white/80">
-                        Pengelolaan formulir pendaftaran dinamis dan verifikasi pembayaran peserta pelatihan kompetensi.
-                    </p>
-                </div>
-            </div>
+        <!-- Public Registration Form Links -->
+        <div class="flex flex-col gap-3 pt-1">
+            <span class="font-label text-[11px] uppercase tracking-wider text-white/75">
+                Formulir Pendaftaran Online (Tanpa Login)
+            </span>
 
-            <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/15 flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">work_outline</span>
+            <a href="{{ route('public.pelatihan.form') }}"
+                class="group rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 p-3.5 flex items-center justify-between gap-3 transition-all duration-state-change">
+                <div class="flex items-start gap-3.5 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/15 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">model_training</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                        <h2 class="font-label text-label-lg text-white">Pendaftaran Pelatihan</h2>
+                        <p class="font-body text-body-sm text-white/80">
+                            Formulir pendaftaran workshop kompetensi &amp; sertifikasi SDM.
+                        </p>
+                    </div>
                 </div>
-                <div class="flex flex-col gap-0.5">
-                    <h2 class="font-label text-label-lg text-white">Magang &amp; Praktik Klinik</h2>
-                    <p class="font-body text-body-sm text-white/80">
-                        Penjadwalan lokasi unit magang, durasi orientasi, dan rekapitulasi peserta instansi maupun mandiri.
-                    </p>
-                </div>
-            </div>
+                <span class="material-symbols-outlined text-title-md text-white/80 group-hover:translate-x-0.5 transition-transform shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
 
-            <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/15 flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">science</span>
+            <a href="{{ route('public.magang.form') }}"
+                class="group rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 p-3.5 flex items-center justify-between gap-3 transition-all duration-state-change">
+                <div class="flex items-start gap-3.5 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/15 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">work_outline</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                        <h2 class="font-label text-label-lg text-white">Pendaftaran Magang</h2>
+                        <p class="font-body text-body-sm text-white/80">
+                            Pengajuan praktik kerja lapangan &amp; orientasi unit instansi/mandiri.
+                        </p>
+                    </div>
                 </div>
-                <div class="flex flex-col gap-0.5">
-                    <h2 class="font-label text-label-lg text-white">Penelitian &amp; Kaji Etik</h2>
-                    <p class="font-body text-body-sm text-white/80">
-                        Pencatatan judul riset, kelompok profesi peneliti, survei kepuasan Diklit, dan verifikasi berkas.
-                    </p>
+                <span class="material-symbols-outlined text-title-md text-white/80 group-hover:translate-x-0.5 transition-transform shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="{{ route('public.penelitian.form') }}"
+                class="group rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 p-3.5 flex items-center justify-between gap-3 transition-all duration-state-change">
+                <div class="flex items-start gap-3.5 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/15 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">science</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                        <h2 class="font-label text-label-lg text-white">Pendaftaran Penelitian</h2>
+                        <p class="font-body text-body-sm text-white/80">
+                            Pengajuan izin penelitian, studi pendahuluan, dan kaji etik.
+                        </p>
+                    </div>
                 </div>
-            </div>
+                <span class="material-symbols-outlined text-title-md text-white/80 group-hover:translate-x-0.5 transition-transform shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
         </div>
     </div>
 
@@ -65,18 +81,18 @@
             <div class="flex items-center justify-between gap-2 text-label-sm text-white/90">
                 <span class="inline-flex items-center gap-1.5 font-label">
                     <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
-                    <span>Sistem Terpadu Diklit</span>
+                    <span>Sistem Terpadu Bidang Diklit</span>
                 </span>
                 <span class="font-mono text-white/75">RSD dr. Soebandi</span>
             </div>
             <p class="font-body text-body-sm text-white/85 leading-relaxed">
-                "Seluruh data pendaftaran pelatihan, magang, dan penelitian dikelola secara terstruktur dan aman oleh Bidang Diklit RSD dr. Soebandi Jember."
+                &ldquo;Seluruh data pendaftaran pelatihan, magang, dan penelitian dikelola secara terstruktur dan aman oleh Bidang Diklit RSD dr. Soebandi Jember.&rdquo;
             </p>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-body-sm text-white/75 pt-1">
             <span>&copy; 2026 RSD dr. Soebandi Jember. Hak cipta dilindungi.</span>
-            <span>Diklit Integrated System</span>
+            <span>Bidang Diklit Integrated System</span>
         </div>
     </div>
 </div>

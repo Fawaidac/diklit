@@ -8,7 +8,7 @@
         </div>
         <div class="flex flex-col">
             <span data-design-text-token="title-md"
-                class="font-title text-title-md text-light-on-surface leading-tight">Diklit</span>
+                class="font-title text-title-md text-light-on-surface leading-tight">Bidang Diklit</span>
             <span data-design-text-token="body-sm"
                 class="font-body text-body-sm text-light-on-surface-variant leading-tight">RSD dr. Soebandi
                 Jember</span>

@@ -5,7 +5,7 @@
         <div class="flex flex-col gap-1">
             <h2 class="font-display text-headline-md text-light-on-surface">Selamat Datang</h2>
             <p class="font-body text-body-md text-light-on-surface-variant">
-                Masuk untuk mengakses sistem Diklit RSD dr. Soebandi Jember.
+                Masuk untuk mengakses sistem Bidang Diklit RSD dr. Soebandi Jember.
             </p>
         </div>
 

@@ -79,8 +79,8 @@ class RoleAccessTest extends TestCase
         $this->assertDatabaseHas('users', ['username' => 'direktur', 'role' => User::ROLE_DIREKTUR]);
 
         $this->assertSame(9, FormQuestion::forModule(FormQuestion::MODULE_PELATIHAN)->count());
-        $this->assertSame(7, FormQuestion::forModule(FormQuestion::MODULE_MAGANG)->count());
-        $this->assertSame(12, FormQuestion::forModule(FormQuestion::MODULE_PENELITIAN)->count());
+        $this->assertSame(8, FormQuestion::forModule(FormQuestion::MODULE_MAGANG)->count());
+        $this->assertSame(13, FormQuestion::forModule(FormQuestion::MODULE_PENELITIAN)->count());
 
         $this->assertSame(4, Pelatihan::count());
         $this->assertSame(4, PelatihanRegistration::count());

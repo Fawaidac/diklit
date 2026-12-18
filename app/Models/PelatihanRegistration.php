@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class PelatihanRegistration extends Model
 {
@@ -21,6 +22,7 @@ class PelatihanRegistration extends Model
         'payment_amount',
         'extra_answers',
         'status',
+        'status_note',
         'registered_at',
     ];
 
@@ -45,7 +47,13 @@ class PelatihanRegistration extends Model
      */
     public function toTableArray(): array
     {
+        $proofPath = $this->payment_proof_path ?? '';
+        $proofUrl = ($proofPath !== '' && Storage::disk('public')->exists($proofPath))
+            ? asset('storage/' . $proofPath)
+            : null;
+
         return [
+            'id' => $this->id,
             'code' => $this->code,
             'training_name' => $this->training_name,
             'name' => $this->full_name,
@@ -54,10 +62,12 @@ class PelatihanRegistration extends Model
             'address' => $this->address,
             'phone' => $this->phone,
             'email' => $this->email,
-            'payment_proof_file' => $this->payment_proof_path ?? '',
+            'payment_proof_file' => $proofPath !== '' ? basename($proofPath) : '',
+            'payment_proof_url' => $proofUrl,
             'payment_amount' => $this->payment_amount,
             'registered_at' => ($this->registered_at ?? $this->created_at)?->translatedFormat('d M Y') ?? '-',
             'status' => $this->status,
+            'status_note' => $this->status_note ?? '',
         ];
     }
 }

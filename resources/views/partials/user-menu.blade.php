@@ -34,7 +34,7 @@
     <div class="relative" data-dropdown-group="">
         <button id="user-menu-btn" type="button" aria-haspopup="true" aria-expanded="false"
             class="inline-flex items-center gap-gutter-sm pl-1.5 pr-3 py-1 rounded-md bg-light-surface-container-lowest shadow-card transition-colors duration-state-change hover:bg-brand-pink-soft">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9q5GrYTKzad2CF5p-HzktnvMVvWZ3b7WcpBleqW6FFd1Og9uksDX7CtBxVckGTfa35fq5usP6uRlpBfM3eJg-izVUt7y0MrM6hMddeGCAnRCuJR9QTsDIzs9LP77fBB5G_JICfWHC4eN-2fjenJEmKJtjMiP4zCQWJ80h5j6w7_gwys3D3QbmbZ27pFppTDI0RMst6uBU4Yf-CP627RYk0aAuKoZiB3QzwQafhv1pY1YNewU_"
+            <img src="https://uxwing.com/man-user-circle-icon/"
                 alt="{{ $displayName }}" class="w-8 h-8 rounded-full object-cover shrink-0">
             <div class="hidden sm:flex flex-col text-left">
                 <span data-design-text-token="label-md"
