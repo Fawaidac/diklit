@@ -57,27 +57,32 @@
             });
         }
 
-        // Revenue visibility & period toggle
+        // Revenue visibility & date-range filter toggle
         const btnToggle = document.getElementById('btn-toggle-visibility');
         const iconVis = document.getElementById('icon-visibility');
         const labelVis = document.getElementById('label-visibility');
-        const tabMonth = document.getElementById('period-month');
-        const tabYear = document.getElementById('period-year');
         const sensitiveEls = document.querySelectorAll('[data-sensitive-amount]');
+        const btnDateRange = document.getElementById('btn-toggle-date-range');
+        const dateRangeForm = document.getElementById('dashboard-date-range-form');
 
-        if (!btnToggle || !tabMonth || !tabYear) return;
+        if (btnDateRange && dateRangeForm) {
+            btnDateRange.addEventListener('click', function () {
+                const willShow = dateRangeForm.hidden;
+                dateRangeForm.hidden = !willShow;
+                btnDateRange.setAttribute('aria-expanded', String(willShow));
+            });
+        }
+
+        if (!btnToggle) return;
 
         let isVisible = true;
-        let period = 'month';
 
         function renderAmounts() {
             sensitiveEls.forEach(function (el) {
                 el.classList.remove('animate-value-swap');
                 void el.offsetWidth;
                 if (isVisible) {
-                    el.textContent = period === 'month'
-                        ? el.getAttribute('data-month-val')
-                        : el.getAttribute('data-year-val');
+                    el.textContent = el.getAttribute('data-actual-val') || el.getAttribute('data-month-val') || el.textContent;
                 } else {
                     el.textContent = el.getAttribute('data-masked');
                 }
@@ -96,24 +101,5 @@
             if (labelVis) labelVis.textContent = isVisible ? 'Sembunyikan' : 'Tampilkan';
             renderAmounts();
         });
-
-        function setPeriod(nextPeriod) {
-            period = nextPeriod;
-            const isMonth = period === 'month';
-            tabMonth.setAttribute('aria-selected', String(isMonth));
-            tabYear.setAttribute('aria-selected', String(!isMonth));
-            tabMonth.setAttribute('tabindex', isMonth ? '0' : '-1');
-            tabYear.setAttribute('tabindex', isMonth ? '-1' : '0');
-
-            const activeClasses = 'px-3 py-1.5 rounded-md bg-light-primary-container text-white font-label text-label-md transition-colors duration-state-change ease-state-change';
-            const inactiveClasses = 'px-3 py-1.5 rounded-md text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-light-on-surface';
-
-            tabMonth.className = isMonth ? activeClasses : inactiveClasses;
-            tabYear.className = isMonth ? inactiveClasses : activeClasses;
-            renderAmounts();
-        }
-
-        tabMonth.addEventListener('click', function () { setPeriod('month'); });
-        tabYear.addEventListener('click', function () { setPeriod('year'); });
     })();
 </script>

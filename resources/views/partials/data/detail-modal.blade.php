@@ -1,8 +1,8 @@
 <!-- Modal: Detail Pendaftar -->
 <div id="participant-modal" hidden="" role="dialog" aria-modal="true" aria-labelledby="participant-modal-title"
     class="fixed inset-0 z-50 flex items-center justify-center bg-light-scrim/40 backdrop-blur-[2px] p-gutter-md">
-    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
-        <header class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant/40">
+    <div class="w-full max-w-2xl max-h-[calc(100vh-2rem)] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+        <header class="shrink-0 flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant/40">
             <h2 id="participant-modal-title" class="font-title text-title-lg text-light-on-surface">
                 {{ $modalTitle ?? 'Detail Pendaftar' }}
             </h2>
@@ -12,10 +12,11 @@
             </button>
         </header>
 
-        <div id="participant-modal-body" class="flex flex-col gap-gutter-md"></div>
+        <div id="participant-modal-scroll" class="flex-1 min-h-0 overflow-y-auto pr-1 flex flex-col gap-gutter-md">
+            <div id="participant-modal-body" class="flex flex-col gap-gutter-md break-words"></div>
 
-        @if(auth()->user()?->isAdmin())
-            <form id="participant-status-form" class="rounded-lg border border-light-outline-variant/60 bg-light-background/70 p-gutter-md flex flex-col gap-3">
+            @if(auth()->user()?->isAdmin())
+                <form id="participant-status-form" class="shrink-0 rounded-lg border border-light-outline-variant/60 bg-light-background/70 p-gutter-md flex flex-col gap-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <label for="modal-status-select" class="font-label text-label-md text-light-on-surface flex items-center gap-1.5">
                         <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">fact_check</span>
@@ -53,10 +54,11 @@
                     Data contoh tidak tersimpan di database, sehingga perubahan status tidak dapat dikirim ke server.
                 </p>
                 <p id="modal-status-feedback" hidden class="font-body text-body-sm"></p>
-            </form>
-        @endif
+                </form>
+            @endif
+        </div>
 
-        <div class="flex items-center justify-end pt-gutter-sm border-t border-light-outline-variant/40">
+        <div class="shrink-0 flex items-center justify-end pt-gutter-sm border-t border-light-outline-variant/40">
             <button id="btn-ok-participant-modal" type="button"
                 class="px-5 py-2 rounded-md bg-light-primary-container text-white font-label text-label-md hover:opacity-95">
                 Tutup

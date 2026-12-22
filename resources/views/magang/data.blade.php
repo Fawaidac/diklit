@@ -221,7 +221,7 @@
                         '<div class="rounded-lg bg-light-background p-3"><span class="text-body-sm text-light-on-surface-variant">Kode Magang</span><p class="font-mono text-label-md text-light-on-surface mt-0.5">' + UI.escapeHtml(row.code) + '</p></div>' +
                         '<div class="rounded-lg bg-light-background p-3"><span class="text-body-sm text-light-on-surface-variant">Status Magang</span><div class="mt-1"><span id="modal-row-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-md font-label text-label-sm ' + UI.statusBadge(row.status) + '">' + UI.escapeHtml(row.status) + '</span></div></div>' +
                     '</div>' +
-                    '<div class="flex flex-col gap-2.5 rounded-lg bg-light-background/70 p-gutter-md max-h-[55vh] overflow-y-auto">' +
+                    '<div class="flex flex-col gap-2.5 rounded-lg bg-light-background/70 p-gutter-md">' +
                         '<div><span class="text-body-sm text-light-on-surface-variant">1. Nama</span><p class="font-title text-title-md text-light-on-surface">' + UI.escapeHtml(row.name) + '</p></div>' +
                         '<div><span class="text-body-sm text-light-on-surface-variant">2. Email</span><p class="font-body text-body-md text-light-on-surface">' + UI.escapeHtml(row.email || '-') + '</p></div>' +
                         '<div><span class="text-body-sm text-light-on-surface-variant">3. Asal Instansi / Institusi / Mandiri</span><p class="font-body text-body-md text-light-on-surface">' + UI.escapeHtml(row.institution_origin) + '</p></div>' +

@@ -222,7 +222,7 @@
                         '<div class="rounded-lg bg-light-background p-3"><span class="text-body-sm text-light-on-surface-variant">Kode &amp; Tanggal</span><p class="font-mono text-label-md text-light-on-surface mt-0.5">' + UI.escapeHtml(row.code) + ' · ' + UI.escapeHtml(row.registered_at) + '</p></div>' +
                         '<div class="rounded-lg bg-light-background p-3"><span class="text-body-sm text-light-on-surface-variant">Status Verifikasi</span><div class="mt-1"><span id="modal-row-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-md font-label text-label-sm ' + UI.statusBadge(row.status) + '">' + UI.escapeHtml(row.status) + '</span></div></div>' +
                     '</div>' +
-                    '<div class="flex flex-col gap-2.5 rounded-lg bg-light-background/70 p-gutter-md max-h-[55vh] overflow-y-auto">' +
+                    '<div class="flex flex-col gap-2.5 rounded-lg bg-light-background/70 p-gutter-md">' +
                         '<div><span class="text-body-sm text-light-on-surface-variant">1. Nama Pelatihan</span><p class="font-label text-label-md text-light-primary">' + UI.escapeHtml(row.training_name) + '</p></div>' +
                         '<div><span class="text-body-sm text-light-on-surface-variant">2. Nama Lengkap (Beserta Gelar)</span><p class="font-title text-title-md text-light-on-surface">' + UI.escapeHtml(row.name) + '</p></div>' +
                         '<div><span class="text-body-sm text-light-on-surface-variant">3. NIK (Nomor Induk KTP)</span><p class="font-mono text-body-md text-light-on-surface tabular-nums">' + UI.escapeHtml(row.nik) + '</p></div>' +

@@ -34,8 +34,10 @@
     <div class="relative" data-dropdown-group="">
         <button id="user-menu-btn" type="button" aria-haspopup="true" aria-expanded="false"
             class="inline-flex items-center gap-gutter-sm pl-1.5 pr-3 py-1 rounded-md bg-light-surface-container-lowest shadow-card transition-colors duration-state-change hover:bg-brand-pink-soft">
-            <img src="https://uxwing.com/man-user-circle-icon/"
-                alt="{{ $displayName }}" class="w-8 h-8 rounded-full object-cover shrink-0">
+            <span aria-hidden="true"
+                class="w-8 h-8 rounded-full bg-brand-pink-soft text-light-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">person</span>
+            </span>
             <div class="hidden sm:flex flex-col text-left">
                 <span data-design-text-token="label-md"
                     class="font-label text-label-md text-light-on-surface leading-tight">{{ $displayName }}</span>

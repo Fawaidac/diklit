@@ -28,7 +28,7 @@
     </select>
 
     <button id="btn-search-trigger" type="button"
-        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-gradient-to-r from-[#8A2440] via-[#AC3F5B] to-[#D4637F] text-white font-label text-body-sm shadow-card hover:opacity-95 transition-opacity shrink-0">
+        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary-container text-white font-label text-body-sm shadow-card hover:opacity-95 transition-opacity shrink-0">
         <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
         <span>Cari</span>
     </button>

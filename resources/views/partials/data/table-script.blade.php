@@ -130,6 +130,8 @@
 
             return {
                 setRow: function (row) {
+                    const scrollBox = document.getElementById('participant-modal-scroll');
+                    if (scrollBox) scrollBox.scrollTop = 0;
                     activeRow = row;
                     selectEl.value = row.status || 'Menunggu';
                     if (noteEl) noteEl.value = row.status_note || '';

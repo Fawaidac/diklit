@@ -44,7 +44,7 @@
             </a>
 
             <a href="{{ $builderUrl }}"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-gradient-to-r from-[#8A2440] via-[#AC3F5B] to-[#D4637F] text-white font-label text-body-sm shadow-card transition-all duration-state-change hover:opacity-95 active:scale-95">
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary-container text-white font-label text-body-sm shadow-card transition-all duration-state-change hover:opacity-95 active:scale-95">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">app_registration</span>
                 <span>Atur Pertanyaan</span>
             </a>
