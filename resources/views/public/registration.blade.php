@@ -14,7 +14,7 @@
                                 class="w-full h-full object-contain">
                         </div>
                         <div class="flex flex-col">
-                            <span class="font-title text-title-md text-white leading-tight">Diklit</span>
+                            <span class="font-title text-title-md text-white leading-tight">Bidang Diklit</span>
                             <span class="font-body text-body-sm text-white/80 leading-tight">RSD dr. Soebandi Jember</span>
                         </div>
                     </div>
@@ -33,6 +33,21 @@
                         {{ $moduleDescription }}
                     </p>
                 </div>
+
+                @if (in_array($module, [\App\Models\FormQuestion::MODULE_MAGANG_MANDIRI, \App\Models\FormQuestion::MODULE_MAGANG_MITRA], true))
+                    <nav aria-label="Pilih jalur magang" class="pt-1 flex flex-wrap items-center gap-2">
+                        <a href="{{ route('public.magang_mandiri.form') }}"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md font-label text-label-md transition-colors {{ $module === \App\Models\FormQuestion::MODULE_MAGANG_MANDIRI ? 'bg-white text-light-primary shadow-sm' : 'bg-white/15 text-white hover:bg-white/25' }}">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+                            <span>Magang Mandiri</span>
+                        </a>
+                        <a href="{{ route('public.magang_mitra.form') }}"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md font-label text-label-md transition-colors {{ $module === \App\Models\FormQuestion::MODULE_MAGANG_MITRA ? 'bg-white text-light-primary shadow-sm' : 'bg-white/15 text-white hover:bg-white/25' }}">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">handshake</span>
+                            <span>Magang Mitra</span>
+                        </a>
+                    </nav>
+                @endif
             </header>
 
             <div class="p-6 sm:p-8">

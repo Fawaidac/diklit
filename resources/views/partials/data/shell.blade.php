@@ -51,6 +51,11 @@
         </div>
     </header>
 
+    <!-- Optional Sub-Module Tabs -->
+    @hasSection('data-tabs')
+        @yield('data-tabs')
+    @endif
+
     <!-- 4-Column Divided KPI Bar -->
     <div aria-label="{{ $statsAriaLabel ?? 'Ringkasan Data' }}"
         class="rounded-lg border border-light-outline-variant/50 bg-light-background/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-light-outline-variant/50">

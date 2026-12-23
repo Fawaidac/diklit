@@ -177,6 +177,12 @@
             </div>
 
             <div class="rounded-lg bg-light-surface-container-low p-gutter-md flex flex-col justify-center gap-1.5">
+                <div class="flex items-center justify-between gap-2 pb-1 border-b border-light-outline-variant/40">
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Mandiri / Mitra</span>
+                    <span class="font-label text-label-md text-light-on-surface tabular-nums">
+                        {{ $magangStats['activeMandiri'] }} / {{ $magangStats['activeMitra'] }}
+                    </span>
+                </div>
                 @forelse ($magangStats['topLocations'] as $loc)
                     <div class="flex items-center justify-between gap-2">
                         <span data-design-text-token="body-sm"

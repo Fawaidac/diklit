@@ -52,7 +52,8 @@ class PublicRegistrationController extends Controller
         try {
             $result = match ($module) {
                 FormQuestion::MODULE_PELATIHAN => $this->storePelatihan($request, $questions, $answers),
-                FormQuestion::MODULE_MAGANG => $this->storeMagang($questions, $answers),
+                FormQuestion::MODULE_MAGANG, FormQuestion::MODULE_MAGANG_MANDIRI => $this->storeMagangMandiri($request, $questions, $answers),
+                FormQuestion::MODULE_MAGANG_MITRA => $this->storeMagangMitra($request, $questions, $answers),
                 FormQuestion::MODULE_PENELITIAN => $this->storePenelitian($request, $questions, $answers),
                 default => abort(404),
             };
@@ -235,37 +236,120 @@ class PublicRegistrationController extends Controller
      * @param  array<string, mixed>  $answers
      * @return array{code: string, name: string}
      */
-    private function storeMagang(array $questions, array $answers): array
+    private function storeMagangMandiri(Request $request, array $questions, array $answers): array
     {
-        $name = (string) ($answers['mg-1'] ?? $this->findAnswerByLabel($questions, $answers, 'Nama') ?? 'Peserta');
-        $institutionOrigin = (string) ($answers['mg-2'] ?? $this->findAnswerByLabel($questions, $answers, 'Instansi') ?? '-');
-        $email = (string) ($answers['mg-email'] ?? $this->findAnswerByLabel($questions, $answers, 'Email') ?? '');
-        $targetLocation = (string) ($answers['mg-3'] ?? $this->findAnswerByLabel($questions, $answers, 'Lokasi') ?? '-');
-        $dateRange = is_array($answers['mg-4'] ?? null) ? $answers['mg-4'] : [];
-        $startDate = ! empty($dateRange['start']) ? Carbon::parse($dateRange['start'])->toDateString() : now()->toDateString();
-        $endDate = ! empty($dateRange['end']) ? Carbon::parse($dateRange['end'])->toDateString() : now()->addMonth()->toDateString();
-        $duration = (string) ($answers['mg-5'] ?? $this->findAnswerByLabel($questions, $answers, 'Lama') ?? '-');
-        $fee = (int) preg_replace('/\D/', '', (string) ($answers['mg-6'] ?? $this->findAnswerByLabel($questions, $answers, 'Biaya') ?? '0'));
-        $notes = (string) ($answers['mg-7'] ?? $this->findAnswerByLabel($questions, $answers, 'Keterangan') ?? '');
+        $name = (string) ($answers['mgm-1'] ?? $this->findAnswerByLabel($questions, $answers, 'Nama') ?? 'Peserta');
+        $participantCount = max(1, (int) preg_replace('/\D/', '', (string) ($answers['mgm-2'] ?? '1')));
+        [$startDate, $endDate, $duration] = $this->resolveInternshipDates(
+            $answers['mgm-3'] ?? null,
+            $answers['mgm-4'] ?? null
+        );
+        $address = (string) ($answers['mgm-5'] ?? $this->findAnswerByLabel($questions, $answers, 'Alamat') ?? '-');
+        $profession = (string) ($answers['mgm-6'] ?? $this->findAnswerByLabel($questions, $answers, 'Profesi') ?? '-');
+        $phone = (string) ($answers['mgm-7'] ?? $this->findAnswerByLabel($questions, $answers, 'Nomor HP') ?? '-');
+        $email = (string) ($answers['mgm-email'] ?? $this->findAnswerByLabel($questions, $answers, 'Email') ?? '');
+        $areaMagang = (string) ($answers['mgm-8'] ?? $this->findAnswerByLabel($questions, $answers, 'Area Magang') ?? '-');
+        $fee = (int) preg_replace('/\D/', '', (string) ($answers['mgm-14'] ?? $this->findAnswerByLabel($questions, $answers, 'Nominal') ?? '0'));
 
-        $code = $this->generateCode('MGG');
+        $code = $this->generateCode('MGM');
 
         MagangRegistration::create([
             'code' => $code,
+            'category' => MagangRegistration::CATEGORY_MANDIRI,
             'name' => $name,
-            'institution_origin' => $institutionOrigin,
+            'participant_count' => $participantCount,
+            'institution_origin' => 'Mandiri',
+            'address' => $address,
+            'profession' => $profession,
+            'phone' => $phone,
             'email' => $email,
-            'target_location' => $targetLocation,
+            'target_location' => $areaMagang,
             'start_date' => $startDate,
             'end_date' => $endDate,
             'duration' => $duration,
             'fee' => $fee,
-            'notes' => $notes !== '' ? $notes : null,
-            'extra_answers' => $this->collectExtraAnswers(request(), $questions, $answers, ['mg-1', 'mg-2', 'mg-email', 'mg-3', 'mg-4', 'mg-5', 'mg-6', 'mg-7'], 'magang'),
+            'photo_path' => $this->storeUploadedAnswer($request, 'answers.mgm-9', 'magang'),
+            'institution_letter_path' => $this->storeUploadedAnswer($request, 'answers.mgm-10', 'magang'),
+            'ktp_path' => $this->storeUploadedAnswer($request, 'answers.mgm-11', 'magang'),
+            'str_path' => $this->storeUploadedAnswer($request, 'answers.mgm-12', 'magang'),
+            'ijazah_path' => $this->storeUploadedAnswer($request, 'answers.mgm-13', 'magang'),
+            'payment_proof_path' => $this->storeUploadedAnswer($request, 'answers.mgm-15', 'magang'),
+            'extra_answers' => $this->collectExtraAnswers($request, $questions, $answers, [
+                'mgm-1', 'mgm-2', 'mgm-3', 'mgm-4', 'mgm-5', 'mgm-6', 'mgm-7', 'mgm-email',
+                'mgm-8', 'mgm-9', 'mgm-10', 'mgm-11', 'mgm-12', 'mgm-13', 'mgm-14', 'mgm-15',
+            ], 'magang'),
             'status' => 'Menunggu',
         ]);
 
         return ['code' => $code, 'name' => $name];
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $questions
+     * @param  array<string, mixed>  $answers
+     * @return array{code: string, name: string}
+     */
+    private function storeMagangMitra(Request $request, array $questions, array $answers): array
+    {
+        $name = (string) ($answers['mgt-1'] ?? $this->findAnswerByLabel($questions, $answers, 'Nama') ?? 'Peserta');
+        $participantCount = max(1, (int) preg_replace('/\D/', '', (string) ($answers['mgt-2'] ?? '1')));
+        [$startDate, $endDate, $duration] = $this->resolveInternshipDates(
+            $answers['mgt-3'] ?? null,
+            $answers['mgt-4'] ?? null
+        );
+        $institution = (string) ($answers['mgt-5'] ?? $this->findAnswerByLabel($questions, $answers, 'Institusi') ?? '-');
+        $gender = (string) ($answers['mgt-6'] ?? $this->findAnswerByLabel($questions, $answers, 'Jenis Kelamin') ?? '-');
+        $birthDate = ! empty($answers['mgt-7']) ? Carbon::parse((string) $answers['mgt-7'])->toDateString() : null;
+        $phone = (string) ($answers['mgt-8'] ?? $this->findAnswerByLabel($questions, $answers, 'Nomor HP') ?? '-');
+        $email = (string) ($answers['mgt-email'] ?? $this->findAnswerByLabel($questions, $answers, 'Email') ?? '');
+
+        $code = $this->generateCode('MGT');
+
+        MagangRegistration::create([
+            'code' => $code,
+            'category' => MagangRegistration::CATEGORY_MITRA,
+            'name' => $name,
+            'participant_count' => $participantCount,
+            'institution_origin' => $institution,
+            'phone' => $phone,
+            'email' => $email,
+            'gender' => $gender,
+            'birth_date' => $birthDate,
+            'target_location' => 'Institusi Mitra',
+            'start_date' => $startDate,
+            'end_date' => $endDate,
+            'duration' => $duration,
+            'fee' => 0,
+            'photo_path' => $this->storeUploadedAnswer($request, 'answers.mgt-9', 'magang'),
+            'institution_letter_path' => $this->storeUploadedAnswer($request, 'answers.mgt-10', 'magang'),
+            'ktp_path' => $this->storeUploadedAnswer($request, 'answers.mgt-11', 'magang'),
+            'str_path' => $this->storeUploadedAnswer($request, 'answers.mgt-12', 'magang'),
+            'ijazah_path' => $this->storeUploadedAnswer($request, 'answers.mgt-13', 'magang'),
+            'extra_answers' => $this->collectExtraAnswers($request, $questions, $answers, [
+                'mgt-1', 'mgt-2', 'mgt-3', 'mgt-4', 'mgt-5', 'mgt-6', 'mgt-7', 'mgt-8', 'mgt-email',
+                'mgt-9', 'mgt-10', 'mgt-11', 'mgt-12', 'mgt-13',
+            ], 'magang'),
+            'status' => 'Menunggu',
+        ]);
+
+        return ['code' => $code, 'name' => $name];
+    }
+
+    /**
+     * @return array{0: string, 1: string, 2: string}
+     */
+    private function resolveInternshipDates(mixed $rawStart, mixed $rawEnd): array
+    {
+        $start = ! empty($rawStart) ? Carbon::parse((string) $rawStart)->startOfDay() : now()->startOfDay();
+        $end = ! empty($rawEnd) ? Carbon::parse((string) $rawEnd)->startOfDay() : $start->copy()->addMonth();
+
+        if ($end->lt($start)) {
+            $end = $start->copy();
+        }
+
+        $days = $start->diffInDays($end) + 1;
+
+        return [$start->toDateString(), $end->toDateString(), $days . ' Hari'];
     }
 
     /**
@@ -393,10 +477,15 @@ class PublicRegistrationController extends Controller
                 'icon' => 'model_training',
                 'description' => 'Silakan lengkapi formulir pendaftaran pelatihan kompetensi & sertifikasi SDM RSD dr. Soebandi Jember.',
             ],
-            FormQuestion::MODULE_MAGANG => [
-                'name' => 'Magang',
-                'icon' => 'work_outline',
-                'description' => 'Silakan lengkapi formulir pengajuan praktik kerja lapangan & magang unit RSD dr. Soebandi Jember.',
+            FormQuestion::MODULE_MAGANG, FormQuestion::MODULE_MAGANG_MANDIRI => [
+                'name' => 'Magang Mandiri',
+                'icon' => 'person_add',
+                'description' => 'Silakan lengkapi formulir pendaftaran magang mandiri (berbayar) beserta dokumen persyaratan RSD dr. Soebandi Jember.',
+            ],
+            FormQuestion::MODULE_MAGANG_MITRA => [
+                'name' => 'Magang Mitra',
+                'icon' => 'handshake',
+                'description' => 'Silakan lengkapi formulir pengajuan magang bagi institusi mitra yang bekerja sama dengan RSD dr. Soebandi Jember.',
             ],
             FormQuestion::MODULE_PENELITIAN => [
                 'name' => 'Penelitian',

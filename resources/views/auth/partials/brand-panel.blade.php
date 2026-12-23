@@ -41,16 +41,32 @@
                 <span class="material-symbols-outlined text-title-md text-white/80 group-hover:translate-x-0.5 transition-transform shrink-0" aria-hidden="true">arrow_forward</span>
             </a>
 
-            <a href="{{ route('public.magang.form') }}"
+            <a href="{{ route('public.magang_mandiri.form') }}"
                 class="group rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 p-3.5 flex items-center justify-between gap-3 transition-all duration-state-change">
                 <div class="flex items-start gap-3.5 min-w-0">
                     <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/15 flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">work_outline</span>
+                        <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">person_add</span>
                     </div>
                     <div class="flex flex-col gap-0.5 min-w-0">
-                        <h2 class="font-label text-label-lg text-white">Pendaftaran Magang</h2>
+                        <h2 class="font-label text-label-lg text-white">Pendaftaran Magang Mandiri</h2>
                         <p class="font-body text-body-sm text-white/80">
-                            Pengajuan praktik kerja lapangan &amp; orientasi unit instansi/mandiri.
+                            Pendaftaran magang mandiri (berbayar) &amp; unggah berkas persyaratan.
+                        </p>
+                    </div>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-white/80 group-hover:translate-x-0.5 transition-transform shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="{{ route('public.magang_mitra.form') }}"
+                class="group rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 p-3.5 flex items-center justify-between gap-3 transition-all duration-state-change">
+                <div class="flex items-start gap-3.5 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/15 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">handshake</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                        <h2 class="font-label text-label-lg text-white">Pendaftaran Magang Mitra</h2>
+                        <p class="font-body text-body-sm text-white/80">
+                            Pengajuan magang peserta dari institusi mitra kerja sama RS.
                         </p>
                     </div>
                 </div>

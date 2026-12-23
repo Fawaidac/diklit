@@ -25,10 +25,21 @@ class PublicRegistrationTest extends TestCase
             ->assertSee('Nama Lengkap (Beserta Gelar)');
 
         $this->get(route('public.magang.form'))
+            ->assertRedirect(route('public.magang_mandiri.form'));
+
+        $this->get(route('public.magang_mandiri.form'))
             ->assertOk()
-            ->assertSee('Pendaftaran Magang')
-            ->assertSee('Tujuan Lokasi Magang')
-            ->assertSee('Tanggal Magang');
+            ->assertSee('Pendaftaran Magang Mandiri')
+            ->assertSee('Area Magang')
+            ->assertSee('Nominal Pembayaran')
+            ->assertSee('Bukti Pembayaran');
+
+        $this->get(route('public.magang_mitra.form'))
+            ->assertOk()
+            ->assertSee('Pendaftaran Magang Mitra')
+            ->assertSee('Institusi')
+            ->assertSee('Jenis Kelamin')
+            ->assertSee('Tanggal Lahir');
 
         $this->get(route('public.penelitian.form'))
             ->assertOk()
@@ -70,33 +81,75 @@ class PublicRegistrationTest extends TestCase
         Storage::disk('public')->assertExists($record->payment_proof_path);
     }
 
-    public function test_guest_can_submit_public_magang_registration(): void
+    public function test_guest_can_submit_public_magang_mandiri_and_mitra_registrations(): void
     {
-        $response = $this->post(route('public.magang.store'), [
+        Storage::fake('public');
+
+        $mandiriResponse = $this->post(route('public.magang_mandiri.store'), [
             'answers' => [
-                'mg-email' => 'aulia@example.com',
-                'mg-1' => 'Aulia Rahman Hakim',
-                'mg-2' => 'Universitas Jember',
-                'mg-3' => 'Rekam Medis & PDE',
-                'mg-4' => ['start' => '2026-12-01', 'end' => '2026-12-31'],
-                'mg-5' => '1 Bulan',
-                'mg-6' => '450000',
-                'mg-7' => 'Magang MBKM',
+                'mgm-1' => 'Dimas Aditya Pratama',
+                'mgm-2' => '2',
+                'mgm-3' => '2026-12-01',
+                'mgm-4' => '2026-12-31',
+                'mgm-5' => 'Jl. Kalimantan No. 44, Jember',
+                'mgm-6' => 'Farmasi',
+                'mgm-7' => '085231004521',
+                'mgm-email' => 'dimas@example.com',
+                'mgm-8' => 'Instalasi Farmasi',
+                'mgm-9' => UploadedFile::fake()->image('foto.jpg'),
+                'mgm-10' => UploadedFile::fake()->create('surat.pdf', 120, 'application/pdf'),
+                'mgm-11' => UploadedFile::fake()->image('ktp.jpg'),
+                'mgm-14' => '500000',
+                'mgm-15' => UploadedFile::fake()->image('bukti.jpg'),
             ],
         ]);
 
-        $response->assertRedirect(route('public.magang.form'));
-        $response->assertSessionHas('registration_success');
+        $mandiriResponse->assertRedirect(route('public.magang_mandiri.form'));
+        $mandiriResponse->assertSessionHas('registration_success');
 
         $this->assertDatabaseHas('magang_registrations', [
-            'name' => 'Aulia Rahman Hakim',
-            'email' => 'aulia@example.com',
-            'institution_origin' => 'Universitas Jember',
-            'target_location' => 'Rekam Medis & PDE',
-            'fee' => 450000,
+            'category' => MagangRegistration::CATEGORY_MANDIRI,
+            'name' => 'Dimas Aditya Pratama',
+            'participant_count' => 2,
+            'email' => 'dimas@example.com',
+            'profession' => 'Farmasi',
+            'target_location' => 'Instalasi Farmasi',
+            'fee' => 500000,
             'status' => 'Menunggu',
         ]);
-        $this->assertSame(1, MagangRegistration::count());
+
+        $mitraResponse = $this->post(route('public.magang_mitra.store'), [
+            'answers' => [
+                'mgt-1' => 'Aulia Rahman Hakim',
+                'mgt-2' => '6',
+                'mgt-3' => '2026-12-05',
+                'mgt-4' => '2026-12-30',
+                'mgt-5' => 'Universitas Jember',
+                'mgt-6' => 'Laki-laki',
+                'mgt-7' => '2004-08-14',
+                'mgt-8' => '082245671234',
+                'mgt-email' => 'aulia@unej.ac.id',
+                'mgt-9' => UploadedFile::fake()->image('foto-mitra.jpg'),
+                'mgt-10' => UploadedFile::fake()->create('surat-mitra.pdf', 150, 'application/pdf'),
+                'mgt-11' => UploadedFile::fake()->image('ktp-mitra.jpg'),
+            ],
+        ]);
+
+        $mitraResponse->assertRedirect(route('public.magang_mitra.form'));
+        $mitraResponse->assertSessionHas('registration_success');
+
+        $this->assertDatabaseHas('magang_registrations', [
+            'category' => MagangRegistration::CATEGORY_MITRA,
+            'name' => 'Aulia Rahman Hakim',
+            'participant_count' => 6,
+            'institution_origin' => 'Universitas Jember',
+            'gender' => 'Laki-laki',
+            'email' => 'aulia@unej.ac.id',
+            'fee' => 0,
+            'status' => 'Menunggu',
+        ]);
+
+        $this->assertSame(2, MagangRegistration::count());
     }
 
     public function test_guest_can_submit_public_penelitian_registration(): void

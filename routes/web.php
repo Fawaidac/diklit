@@ -18,12 +18,25 @@ Route::post('/pendaftaran-pelatihan', [PublicRegistrationController::class, 'sto
     ->defaults('module', FormQuestion::MODULE_PELATIHAN)
     ->name('public.pelatihan.store');
 
-Route::get('/pendaftaran-magang', [PublicRegistrationController::class, 'show'])
-    ->defaults('module', FormQuestion::MODULE_MAGANG)
+Route::get('/pendaftaran-magang', fn () => redirect()->route('public.magang_mandiri.form'))
     ->name('public.magang.form');
 Route::post('/pendaftaran-magang', [PublicRegistrationController::class, 'store'])
-    ->defaults('module', FormQuestion::MODULE_MAGANG)
+    ->defaults('module', FormQuestion::MODULE_MAGANG_MANDIRI)
     ->name('public.magang.store');
+
+Route::get('/pendaftaran-magang-mandiri', [PublicRegistrationController::class, 'show'])
+    ->defaults('module', FormQuestion::MODULE_MAGANG_MANDIRI)
+    ->name('public.magang_mandiri.form');
+Route::post('/pendaftaran-magang-mandiri', [PublicRegistrationController::class, 'store'])
+    ->defaults('module', FormQuestion::MODULE_MAGANG_MANDIRI)
+    ->name('public.magang_mandiri.store');
+
+Route::get('/pendaftaran-magang-mitra', [PublicRegistrationController::class, 'show'])
+    ->defaults('module', FormQuestion::MODULE_MAGANG_MITRA)
+    ->name('public.magang_mitra.form');
+Route::post('/pendaftaran-magang-mitra', [PublicRegistrationController::class, 'store'])
+    ->defaults('module', FormQuestion::MODULE_MAGANG_MITRA)
+    ->name('public.magang_mitra.store');
 
 Route::get('/pendaftaran-penelitian', [PublicRegistrationController::class, 'show'])
     ->defaults('module', FormQuestion::MODULE_PENELITIAN)

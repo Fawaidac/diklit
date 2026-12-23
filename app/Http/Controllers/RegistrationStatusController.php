@@ -31,6 +31,10 @@ class RegistrationStatusController extends Controller
 
         $record = $modelClass::query()->findOrFail($id);
 
+        if ($record instanceof MagangRegistration) {
+            $moduleName = $record->category === MagangRegistration::CATEGORY_MITRA ? 'Magang Mitra' : 'Magang Mandiri';
+        }
+
         $newStatus = $validated['status'];
         $note = isset($validated['status_note']) ? trim((string) $validated['status_note']) : null;
 

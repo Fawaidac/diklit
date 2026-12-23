@@ -9,6 +9,8 @@ class FormQuestion extends Model
 {
     public const MODULE_PELATIHAN = 'pelatihan';
     public const MODULE_MAGANG = 'magang';
+    public const MODULE_MAGANG_MANDIRI = 'magang_mandiri';
+    public const MODULE_MAGANG_MITRA = 'magang_mitra';
     public const MODULE_PENELITIAN = 'penelitian';
 
     protected $fillable = [

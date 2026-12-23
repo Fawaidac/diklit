@@ -75,18 +75,35 @@ class DashboardStatsTest extends TestCase
             'registered_at' => now(),
         ]);
 
-        // Magang: Sedang dalam Proses (counted in revenue & active) + Ditolak (excluded from both)
+        // Magang Mandiri: Sedang dalam Proses (counted in revenue & active) + Mitra Terverifikasi (active count, fee 0) + Ditolak (excluded)
         MagangRegistration::create([
             'code' => 'MGG-D1',
+            'category' => MagangRegistration::CATEGORY_MANDIRI,
             'name' => 'Magang Proses',
+            'participant_count' => 1,
             'email' => 'mp@example.com',
-            'institution_origin' => 'UNEJ',
+            'institution_origin' => 'Mandiri',
             'target_location' => 'Instalasi Farmasi',
             'start_date' => now()->toDateString(),
             'end_date' => now()->addDays(14)->toDateString(),
-            'duration' => '2 Minggu',
+            'duration' => '15 Hari',
             'fee' => 450000,
             'status' => RegistrationStatus::DALAM_PROSES,
+        ]);
+
+        MagangRegistration::create([
+            'code' => 'MGG-D3',
+            'category' => MagangRegistration::CATEGORY_MITRA,
+            'name' => 'Magang Mitra Aktif',
+            'participant_count' => 3,
+            'email' => 'mmitra@example.com',
+            'institution_origin' => 'Universitas Jember',
+            'target_location' => 'Institusi Mitra',
+            'start_date' => now()->toDateString(),
+            'end_date' => now()->addDays(20)->toDateString(),
+            'duration' => '21 Hari',
+            'fee' => 0,
+            'status' => RegistrationStatus::TERVERIFIKASI,
         ]);
 
         MagangRegistration::create([
@@ -128,7 +145,7 @@ class DashboardStatsTest extends TestCase
         $response->assertViewHas('period', 'month');
         $response->assertViewHas('totalRevenue', 2750000);
         $response->assertViewHas('pelatihanStats', fn (array $stats): bool => $stats['active'] === 1 && $stats['pending'] === 1 && $stats['completed'] === 1);
-        $response->assertViewHas('magangStats', fn (array $stats): bool => $stats['active'] === 1 && $stats['activeUnits'] === 1);
+        $response->assertViewHas('magangStats', fn (array $stats): bool => $stats['active'] === 4 && $stats['activeMandiri'] === 1 && $stats['activeMitra'] === 3 && $stats['activeUnits'] === 2);
         $response->assertViewHas('penelitianStats', fn (array $stats): bool => $stats['active'] === 1);
 
         $response->assertSee('Rp 2.750.000');

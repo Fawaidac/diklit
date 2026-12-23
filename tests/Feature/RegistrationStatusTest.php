@@ -182,7 +182,8 @@ class RegistrationStatusTest extends TestCase
 
         $modules = [
             FormQuestion::MODULE_PELATIHAN => 'plt-7',
-            FormQuestion::MODULE_MAGANG => 'mg-email',
+            FormQuestion::MODULE_MAGANG_MANDIRI => 'mgm-email',
+            FormQuestion::MODULE_MAGANG_MITRA => 'mgt-email',
             FormQuestion::MODULE_PENELITIAN => 'pnl-email',
         ];
 

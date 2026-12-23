@@ -15,7 +15,7 @@
             </p>
         </div>
 
-        @if (auth()->user()?->isAdmin())
+        <!-- @if (auth()->user()?->isAdmin())
             <a href="{{ route('pelatihan.data') }}" aria-label="Lihat data pendaftar pelatihan"
                 class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-brand-pink-soft hover:text-light-primary shrink-0">
                 <span class="material-symbols-outlined text-title-md">arrow_forward</span>
@@ -25,7 +25,7 @@
                 class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant shrink-0">
                 <span class="material-symbols-outlined text-title-md">donut_large</span>
             </span>
-        @endif
+        @endif -->
     </header>
 
     <!-- Center SVG Donut Gauge -->

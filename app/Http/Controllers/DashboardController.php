@@ -41,10 +41,12 @@ class DashboardController extends Controller
                 ]);
 
             $magangRows = MagangRegistration::query()
-                ->select(['id', 'status', 'fee', 'target_location', 'created_at'])
+                ->select(['id', 'category', 'participant_count', 'status', 'fee', 'target_location', 'created_at'])
                 ->whereBetween('created_at', [$rangeStart, $rangeEnd])
                 ->get()
                 ->map(fn (MagangRegistration $row): array => [
+                    'category' => $row->category ?: MagangRegistration::CATEGORY_MANDIRI,
+                    'participant_count' => (int) ($row->participant_count ?: 1),
                     'status' => $row->status,
                     'amount' => (int) $row->fee,
                     'target_location' => $row->target_location,
@@ -494,9 +496,19 @@ class DashboardController extends Controller
     private function buildMagangStats(Collection $rows, array $activeStatuses): array
     {
         $activeRows = $rows->filter(fn (array $r): bool => in_array($r['status'], $activeStatuses, true));
-        $active = $activeRows->count();
-        $pending = $rows->where('status', RegistrationStatus::MENUNGGU)->count();
-        $completed = $rows->where('status', RegistrationStatus::SELESAI)->count();
+        $active = (int) $activeRows->sum(fn (array $r): int => (int) ($r['participant_count'] ?? 1));
+        $activeMandiri = (int) $activeRows
+            ->where('category', MagangRegistration::CATEGORY_MANDIRI)
+            ->sum(fn (array $r): int => (int) ($r['participant_count'] ?? 1));
+        $activeMitra = (int) $activeRows
+            ->where('category', MagangRegistration::CATEGORY_MITRA)
+            ->sum(fn (array $r): int => (int) ($r['participant_count'] ?? 1));
+        $pending = (int) $rows
+            ->where('status', RegistrationStatus::MENUNGGU)
+            ->sum(fn (array $r): int => (int) ($r['participant_count'] ?? 1));
+        $completed = (int) $rows
+            ->where('status', RegistrationStatus::SELESAI)
+            ->sum(fn (array $r): int => (int) ($r['participant_count'] ?? 1));
         $denominator = $active + $completed + $pending;
         $activePercent = $denominator > 0 ? (int) round(($active / $denominator) * 100) : 0;
 
@@ -504,17 +516,19 @@ class DashboardController extends Controller
             ->groupBy('target_location')
             ->map(fn (Collection $group, string $location): array => [
                 'location' => $location,
-                'count' => $group->count(),
+                'count' => (int) $group->sum(fn (array $r): int => (int) ($r['participant_count'] ?? 1)),
             ])
             ->sortByDesc('count')
             ->take(3)
             ->values()
             ->all();
 
-        $activeUnits = $activeRows->pluck('target_location')->unique()->count();
+        $activeUnits = $activeRows->pluck('target_location')->filter()->unique()->count();
 
         return [
             'active' => $active,
+            'activeMandiri' => $activeMandiri,
+            'activeMitra' => $activeMitra,
             'pending' => $pending,
             'completed' => $completed,
             'activeUnits' => $activeUnits,

@@ -42,20 +42,32 @@ class PelatihanTest extends TestCase
     {
         $admin = User::factory()->create();
 
-        $pendaftaran = $this->actingAs($admin)->get(route('magang.pendaftaran'));
-        $pendaftaran->assertStatus(200);
-        $pendaftaran->assertSee('Pendaftaran Magang');
-        $pendaftaran->assertSee('Asal Instansi');
-        $pendaftaran->assertSee('Mandiri');
-        $pendaftaran->assertSee('Tujuan Lokasi Magang');
-        $pendaftaran->assertSee('Tanggal Magang');
-        $pendaftaran->assertSee('Lama Magang');
+        $pendaftaranMandiri = $this->actingAs($admin)->get(route('magang.pendaftaran', ['tab' => 'mandiri']));
+        $pendaftaranMandiri->assertStatus(200);
+        $pendaftaranMandiri->assertSee('Pendaftaran Magang Mandiri');
+        $pendaftaranMandiri->assertSee('Jumlah Peserta');
+        $pendaftaranMandiri->assertSee('Area Magang');
+        $pendaftaranMandiri->assertSee('Nominal Pembayaran');
+        $pendaftaranMandiri->assertSee('Bukti Pembayaran');
 
-        $data = $this->actingAs($admin)->get(route('magang.data'));
-        $data->assertStatus(200);
-        $data->assertSee('Data Magang');
-        $data->assertSee('Aulia Rahman Hakim');
-        $data->assertSee('Semua Lokasi Magang');
+        $pendaftaranMitra = $this->actingAs($admin)->get(route('magang.pendaftaran', ['tab' => 'mitra']));
+        $pendaftaranMitra->assertStatus(200);
+        $pendaftaranMitra->assertSee('Pendaftaran Magang Mitra');
+        $pendaftaranMitra->assertSee('Institusi');
+        $pendaftaranMitra->assertSee('Jenis Kelamin');
+        $pendaftaranMitra->assertSee('Tanggal Lahir');
+
+        $dataMandiri = $this->actingAs($admin)->get(route('magang.data', ['tab' => 'mandiri']));
+        $dataMandiri->assertStatus(200);
+        $dataMandiri->assertSee('Data Magang Mandiri');
+        $dataMandiri->assertSee('Dimas Aditya Pratama');
+        $dataMandiri->assertSee('Semua Area Magang');
+
+        $dataMitra = $this->actingAs($admin)->get(route('magang.data', ['tab' => 'mitra']));
+        $dataMitra->assertStatus(200);
+        $dataMitra->assertSee('Data Magang Mitra');
+        $dataMitra->assertSee('Aulia Rahman Hakim');
+        $dataMitra->assertSee('Semua Institusi');
     }
 
     public function test_penelitian_pages_load_successfully(): void

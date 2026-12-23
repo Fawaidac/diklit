@@ -18,7 +18,8 @@ class AuthTest extends TestCase
         $response->assertSee('Selamat Datang');
         $response->assertSee('Bidang Diklit');
         $response->assertSee(route('public.pelatihan.form'), false);
-        $response->assertSee(route('public.magang.form'), false);
+        $response->assertSee(route('public.magang_mandiri.form'), false);
+        $response->assertSee(route('public.magang_mitra.form'), false);
         $response->assertSee(route('public.penelitian.form'), false);
         $response->assertSee('Username');
         $response->assertSee('Kata Sandi');

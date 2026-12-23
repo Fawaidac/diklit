@@ -79,7 +79,8 @@ class RoleAccessTest extends TestCase
         $this->assertDatabaseHas('users', ['username' => 'direktur', 'role' => User::ROLE_DIREKTUR]);
 
         $this->assertSame(9, FormQuestion::forModule(FormQuestion::MODULE_PELATIHAN)->count());
-        $this->assertSame(8, FormQuestion::forModule(FormQuestion::MODULE_MAGANG)->count());
+        $this->assertSame(16, FormQuestion::forModule(FormQuestion::MODULE_MAGANG_MANDIRI)->count());
+        $this->assertSame(14, FormQuestion::forModule(FormQuestion::MODULE_MAGANG_MITRA)->count());
         $this->assertSame(13, FormQuestion::forModule(FormQuestion::MODULE_PENELITIAN)->count());
 
         $this->assertSame(4, Pelatihan::count());
@@ -93,7 +94,8 @@ class RoleAccessTest extends TestCase
 
         $admin = User::where('username', 'admin')->firstOrFail();
         $this->actingAs($admin)->get(route('pelatihan.data'))->assertOk()->assertSee('Ns. Budi Santoso, S.Kep');
-        $this->actingAs($admin)->get(route('magang.data'))->assertOk()->assertSee('Aulia Rahman Hakim');
+        $this->actingAs($admin)->get(route('magang.data', ['tab' => 'mandiri']))->assertOk()->assertSee('Dimas Aditya Pratama');
+        $this->actingAs($admin)->get(route('magang.data', ['tab' => 'mitra']))->assertOk()->assertSee('Aulia Rahman Hakim');
         $this->actingAs($admin)->get(route('penelitian.data'))->assertOk()->assertSee('dr. Siti Rahmawati');
     }
 }

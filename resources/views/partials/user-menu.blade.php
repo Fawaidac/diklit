@@ -1,28 +1,9 @@
 <!-- Utility Icons & User Profile -->
 <div class="order-2 xl:order-3 flex items-center gap-gutter-xs shrink-0">
-    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon"
-        type="button" aria-label="Search network"
-        class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest shadow-card text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-brand-pink-soft hover:text-light-primary">
-        <span class="material-symbols-outlined text-title-md">search</span>
-    </button>
-
-    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon"
-        type="button" aria-label="Notifications"
-        class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest shadow-card text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-brand-pink-soft hover:text-light-primary">
-        <span class="material-symbols-outlined text-title-md">notifications</span>
-        <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-brand-pink"></span>
-    </button>
-
     <button id="btn-toggle-theme" data-component-id="button-icon" data-component-type="button" data-component-variant="icon"
         type="button" aria-label="Ganti ke mode gelap" aria-pressed="false" title="Ubah tema Light / Dark"
         class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest shadow-card text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-brand-pink-soft hover:text-light-primary">
         <span id="icon-theme" class="material-symbols-outlined text-title-md">dark_mode</span>
-    </button>
-
-    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon"
-        type="button" aria-label="Settings"
-        class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest shadow-card text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-brand-pink-soft hover:text-light-primary">
-        <span class="material-symbols-outlined text-title-md">settings</span>
     </button>
 
     @php

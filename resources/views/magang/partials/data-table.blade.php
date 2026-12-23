@@ -7,23 +7,26 @@
             </th>
             <th class="py-3 px-3 font-label text-body-sm font-medium text-light-on-surface-variant whitespace-nowrap">
                 <button type="button" data-sort-key="name" class="inline-flex items-center gap-1 hover:text-light-on-surface transition-colors">
-                    <span>Nama &amp; Asal Instansi</span>
+                    <span>{{ $isMitra ? 'Nama & Institusi Mitra' : 'Nama & Profesi' }}</span>
                     <span class="material-symbols-outlined text-[15px] text-light-outline" aria-hidden="true">swap_vert</span>
                 </button>
             </th>
-            <th class="py-3 px-3 font-label text-body-sm font-medium text-light-on-surface-variant whitespace-nowrap">Kode &amp; Jadwal Magang</th>
             <th class="py-3 px-3 font-label text-body-sm font-medium text-light-on-surface-variant whitespace-nowrap">
-                <button type="button" data-sort-key="target_location" class="inline-flex items-center gap-1 hover:text-light-on-surface transition-colors">
-                    <span>Tujuan Lokasi</span>
-                    <span class="material-symbols-outlined text-[15px] text-light-outline" aria-hidden="true">swap_vert</span>
-                </button>
+                {{ $isMitra ? 'Tgl Lahir, Gender & Kontak' : 'Kontak & Alamat' }}
+            </th>
+            <th class="py-3 px-3 font-label text-body-sm font-medium text-light-on-surface-variant whitespace-nowrap">
+                {{ $isMitra ? 'Masuk – Keluar & Peserta' : 'Area, Jadwal & Peserta' }}
             </th>
             <th class="py-3 px-3 font-label text-body-sm font-medium text-light-on-surface-variant whitespace-nowrap">Status</th>
             <th class="py-3 px-3 font-label text-body-sm font-medium text-light-on-surface-variant whitespace-nowrap">
-                <button type="button" data-sort-key="fee" class="inline-flex items-center gap-1 hover:text-light-on-surface transition-colors">
-                    <span>Biaya &amp; Lama</span>
-                    <span class="material-symbols-outlined text-[15px] text-light-outline" aria-hidden="true">swap_vert</span>
-                </button>
+                @if ($isMitra)
+                    <span>Lampiran</span>
+                @else
+                    <button type="button" data-sort-key="fee" class="inline-flex items-center gap-1 hover:text-light-on-surface transition-colors">
+                        <span>Nominal &amp; Berkas</span>
+                        <span class="material-symbols-outlined text-[15px] text-light-outline" aria-hidden="true">swap_vert</span>
+                    </button>
+                @endif
             </th>
             <th class="py-3 px-3 text-right font-label text-body-sm font-medium text-light-on-surface-variant whitespace-nowrap">Aksi</th>
         </tr>
