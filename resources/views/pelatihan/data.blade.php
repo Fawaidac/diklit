@@ -75,18 +75,22 @@
             const statusSelect = document.getElementById('filter-status');
             const resetBtn = document.getElementById('btn-reset-filters');
             const searchTriggerBtn = document.getElementById('btn-search-trigger');
-            const perPageSelect = document.getElementById('table-per-page');
 
             const tbody = document.getElementById('pelatihan-table-body');
             const emptyState = document.getElementById('table-empty-state');
             const resultCountEl = document.getElementById('filter-result-count');
-            const pageInfoEl = document.getElementById('pagination-info');
-            const prevBtn = document.getElementById('btn-prev-page');
-            const nextBtn = document.getElementById('btn-next-page');
 
             const modalEl = document.getElementById('participant-modal');
             const modalBody = document.getElementById('participant-modal-body');
             const syncSelection = UI.bindSelection(tbody);
+            const pagination = UI.bindPagination({
+                getTotal: function () { return filtered.length; },
+                getPerPage: function () { return perPage; },
+                setPerPage: function (v) { perPage = v; },
+                getCurrentPage: function () { return currentPage; },
+                setCurrentPage: function (v) { currentPage = v; },
+                onRender: renderTable,
+            });
             const statusUpdater = UI.bindStatusUpdater({
                 updateUrlTemplate: @json(route('registrations.status.update', ['module' => 'pelatihan', 'id' => '__ID__'])),
                 onUpdated: function () {
@@ -190,20 +194,13 @@
                             '</div>' +
                         '</td>' +
                         '<td class="py-3.5 px-3 text-right whitespace-nowrap">' +
-                            '<div class="inline-flex items-center gap-1.5">' +
-                                '<button type="button" data-detail-index="' + (start + idx) + '" class="px-3 py-1.5 rounded-md border border-light-outline-variant/70 bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:bg-brand-pink-soft hover:text-light-primary transition-colors">Detail</button>' +
-                                '<button type="button" data-copy-code="' + UI.escapeHtml(row.code) + '" class="px-3 py-1.5 rounded-md border border-light-outline-variant/70 bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:bg-brand-pink-soft hover:text-light-primary transition-colors">Salin ID</button>' +
-                            '</div>' +
+                            UI.renderDetailButton(start + idx) +
                         '</td>';
 
                     tbody.appendChild(tr);
                 });
 
-                const fromNum = total === 0 ? 0 : start + 1;
-                const toNum = Math.min(start + perPage, total);
-                pageInfoEl.textContent = fromNum + '–' + toNum + ' / ' + total;
-                prevBtn.disabled = currentPage <= 1;
-                nextBtn.disabled = currentPage >= totalPages;
+                pagination.update();
                 syncSelection();
             }
 
@@ -255,20 +252,11 @@
             resetBtn.addEventListener('click', resetAllFilters);
             document.getElementById('btn-empty-reset')?.addEventListener('click', resetAllFilters);
 
-            perPageSelect.addEventListener('change', function () { perPage = parseInt(perPageSelect.value, 10) || 8; currentPage = 1; renderTable(); });
-            prevBtn.addEventListener('click', function () { if (currentPage > 1) { currentPage--; renderTable(); } });
-            nextBtn.addEventListener('click', function () { const totalPages = Math.max(1, Math.ceil(filtered.length / perPage)); if (currentPage < totalPages) { currentPage++; renderTable(); } });
-
             tbody.addEventListener('click', function (e) {
                 const detailBtn = e.target.closest('button[data-detail-index]');
                 if (detailBtn) {
                     const row = filtered[parseInt(detailBtn.dataset.detailIndex, 10)];
                     if (row) openParticipantModal(row);
-                    return;
-                }
-                const copyBtn = e.target.closest('button[data-copy-code]');
-                if (copyBtn) {
-                    UI.copyText(copyBtn.dataset.copyCode, 'Kode Pelatihan');
                 }
             });
 

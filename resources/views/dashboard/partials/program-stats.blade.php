@@ -4,38 +4,47 @@
 
 <!-- Bottom 2x2 Program Stats Cards -->
 <section aria-label="Statistik Program Diklit" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-    <!-- Row 1, Col 1: Pendidikan (Dummy) -->
+    <!-- Row 1, Col 1: Pendidikan (Soedik DB) -->
     <x-program-stat-card
         class="stagger-3"
         title="Pendidikan"
-        subtitle="Peserta didik klinik &amp; institusi mitra (Dummy)"
+        :subtitle="$pendidikanStats['isLive'] ? 'Peserta didik klinik &amp; institusi mitra (DB soedik)' : 'Peserta didik klinik &amp; institusi mitra (Fallback)'"
         icon="school"
-        detail-label="Detail pendidikan"
-        progress-label="Kapasitas rotasi klinik terisi"
-        progress-summary="84% · 640 / 760"
+        detail-label="Lihat grafik pendidikan"
+        detail-url="#pendidikan-charts"
+        progress-label="Sebaran stase KSM / Lab"
+        :progress-summary="$pendidikanStats['ksmCount'] . ' KSM aktif · ' . number_format($pendidikanStats['totalKsmPenempatan'], 0, ',', '.') . ' penempatan'"
     >
         <x-slot:badge>
-            <span data-design-text-token="label-md"
-                class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-pink-soft border border-brand-pink-tint text-light-on-primary-container font-label text-label-md tabular-nums">Dummy</span>
+            @if ($pendidikanStats['isLive'])
+                <span data-design-text-token="label-md"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-label text-label-md tabular-nums">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    Live · soedik
+                </span>
+            @else
+                <span data-design-text-token="label-md"
+                    class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-pink-soft border border-brand-pink-tint text-light-on-primary-container font-label text-label-md tabular-nums">Fallback</span>
+            @endif
         </x-slot:badge>
 
         <div class="grid grid-cols-2 gap-gutter-md">
             <div class="rounded-lg bg-brand-pink-soft p-gutter-md flex flex-col gap-1">
                 <span data-design-text-token="body-sm"
-                    class="font-body text-body-sm text-light-on-primary-container">Jumlah Peserta</span>
+                    class="font-body text-body-sm text-light-on-primary-container">Mahasiswa Aktif</span>
                 <div class="flex items-baseline gap-1.5">
                     <span data-design-text-token="headline-lg"
-                        class="font-headline text-headline-lg text-light-on-surface tabular-nums">640</span>
+                        class="font-headline text-headline-lg text-light-on-surface tabular-nums">{{ number_format($pendidikanStats['totalMahasiswaAktif'], 0, ',', '.') }}</span>
                     <span data-design-text-token="body-sm"
-                        class="font-body text-body-sm text-light-on-surface-variant">peserta</span>
+                        class="font-body text-body-sm text-light-on-surface-variant">mahasiswa</span>
                 </div>
             </div>
             <div class="rounded-lg bg-light-surface-container-low p-gutter-md flex flex-col gap-1">
                 <span data-design-text-token="body-sm"
-                    class="font-body text-body-sm text-light-on-surface-variant">Jumlah Institusi</span>
+                    class="font-body text-body-sm text-light-on-surface-variant">Institusi Mitra</span>
                 <div class="flex items-baseline gap-1.5">
                     <span data-design-text-token="headline-lg"
-                        class="font-headline text-headline-lg text-light-on-surface tabular-nums">18</span>
+                        class="font-headline text-headline-lg text-light-on-surface tabular-nums">{{ $pendidikanStats['instCount'] }}</span>
                     <span data-design-text-token="body-sm"
                         class="font-body text-body-sm text-light-on-surface-variant">kampus</span>
                 </div>
@@ -44,7 +53,7 @@
 
         <x-slot:progressBar>
             <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
-                <div class="animate-bar-x h-full w-[84%] rounded-full bg-brand-pink" style="animation-delay: 320ms;"></div>
+                <div class="animate-bar-x h-full w-[88%] rounded-full bg-brand-pink" style="animation-delay: 320ms;"></div>
             </div>
         </x-slot:progressBar>
     </x-program-stat-card>

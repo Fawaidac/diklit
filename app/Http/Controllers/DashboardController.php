@@ -6,6 +6,7 @@ use App\Models\MagangRegistration;
 use App\Models\Pelatihan;
 use App\Models\PelatihanRegistration;
 use App\Models\PenelitianRegistration;
+use App\Services\SoedikPendidikanService;
 use App\Support\RegistrationStatus;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
@@ -19,7 +20,7 @@ class DashboardController extends Controller
     /**
      * Display the Diklit overview dashboard with real revenue and participant statistics.
      */
-    public function index(Request $request): View
+    public function index(Request $request, SoedikPendidikanService $soedikService): View
     {
         [$period, $rangeStart, $rangeEnd, $periodLabel] = $this->resolvePeriod($request);
 
@@ -118,6 +119,7 @@ class DashboardController extends Controller
         );
         $penelitianStats = $this->buildPenelitianStats($penelitianRows, $activeStatuses);
         $magangStats = $this->buildMagangStats($magangRows, $activeStatuses);
+        $pendidikanStats = $soedikService->getStats();
 
         return view('dashboard.index', [
             'period' => $period,
@@ -136,6 +138,7 @@ class DashboardController extends Controller
             'pelatihanStats' => $pelatihanStats,
             'penelitianStats' => $penelitianStats,
             'magangStats' => $magangStats,
+            'pendidikanStats' => $pendidikanStats,
         ]);
     }
 
@@ -307,6 +310,8 @@ class DashboardController extends Controller
                 'label' => $bucket['label'],
                 'amount' => $amount,
                 'formatted' => $this->formatRupiah($amount),
+                'compact' => $amount > 0 ? $this->formatCompactRupiah($amount) : 'Rp 0',
+                'isPeak' => $isPeak,
                 'height' => min(100, $height),
                 'barClass' => $barClass,
                 'labelClass' => $labelClass,

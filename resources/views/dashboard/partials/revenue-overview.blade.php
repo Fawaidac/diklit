@@ -123,19 +123,20 @@
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
                 Tren Pendapatan ({{ $periodLabel }})
             </span>
-            <span data-sensitive-amount="" data-actual-val="{{ $trendPeakLabel }}"
-                data-masked="Puncak: Rp •••" data-design-text-token="label-md"
-                class="font-label text-label-md text-light-primary tabular-nums">{{ $trendPeakLabel }}</span>
+            <span id="trend-hover-readout" data-sensitive-amount="" data-actual-val="{{ $trendPeakLabel }}"
+                data-default-val="{{ $trendPeakLabel }}"
+                data-masked="Rp •••" data-design-text-token="label-md"
+                class="font-mono text-label-md text-light-primary tabular-nums">{{ $trendPeakLabel }}</span>
         </div>
 
-        <div class="relative h-40 flex pt-gutter-sm">
-            <div class="w-20 shrink-0 flex flex-col justify-between text-right pr-3 py-0.5 select-none">
+        <div class="relative h-48 flex pt-6">
+            <div class="w-24 shrink-0 flex flex-col justify-between text-right pr-3 py-0.5 select-none">
                 <span data-design-text-token="label-sm"
-                    class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">{{ $trendAxis['top'] }}</span>
+                    class="font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">{{ $trendAxis['top'] }}</span>
                 <span data-design-text-token="label-sm"
-                    class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">{{ $trendAxis['mid'] }}</span>
+                    class="font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">{{ $trendAxis['mid'] }}</span>
                 <span data-design-text-token="label-sm"
-                    class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">Rp 0</span>
+                    class="font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Rp 0</span>
             </div>
 
             <div class="relative flex-1 flex flex-col justify-between">
@@ -148,18 +149,32 @@
                 <div class="relative z-10 h-full grid items-end gap-2 px-1"
                     style="grid-template-columns: repeat({{ $barCount }}, minmax(0, 1fr));">
                     @foreach ($trendBars as $bar)
-                        <div class="h-full flex items-end">
-                            <div title="{{ $bar['label'] }}: {{ $bar['formatted'] }}"
-                                class="animate-bar-y w-full rounded-t-sm {{ $bar['barClass'] }} transition-opacity duration-state-change hover:opacity-85"
-                                style="height: {{ $bar['height'] }}%; animation-delay: {{ 180 + $loop->index * 28 }}ms;">
+                        @php
+                            $compactVal = $bar['compact'] ?? $bar['formatted'];
+                            $heightStyle = $bar['height'] > 0 ? "height: max(5px, {$bar['height']}%);" : 'height: 0%;';
+                            $isPeak = ! empty($bar['isPeak']);
+                        @endphp
+                        <button type="button"
+                            data-trend-bar
+                            data-label="{{ $bar['label'] }}"
+                            data-formatted="{{ $bar['formatted'] }}"
+                            data-compact="{{ $compactVal }}"
+                            title="{{ $bar['label'] }}: {{ $bar['formatted'] }}"
+                            class="group h-full flex flex-col justify-end items-center focus:outline-none">
+                            <span data-sensitive-amount="" data-actual-val="{{ $compactVal }}" data-masked="•••"
+                                class="font-mono text-[10px] tabular-nums mb-1 truncate max-w-full {{ $isPeak ? 'text-light-primary font-semibold' : ($bar['amount'] > 0 ? 'text-light-on-surface-variant group-hover:text-light-primary' : 'text-light-outline') }}">
+                                {{ $compactVal }}
+                            </span>
+                            <div class="animate-bar-y w-full rounded-t-sm {{ $bar['barClass'] }} transition-all duration-state-change group-hover:opacity-85"
+                                style="{{ $heightStyle }} animation-delay: {{ 180 + $loop->index * 28 }}ms;">
                             </div>
-                        </div>
+                        </button>
                     @endforeach
                 </div>
             </div>
         </div>
 
-        <div class="pl-20 grid gap-2 px-1 text-center"
+        <div class="pl-24 grid gap-2 px-1 text-center"
             style="grid-template-columns: repeat({{ $barCount }}, minmax(0, 1fr));">
             @foreach ($trendBars as $bar)
                 <span data-design-text-token="label-sm" title="{{ $bar['label'] }}: {{ $bar['formatted'] }}"
@@ -168,3 +183,28 @@
         </div>
     </div>
 </article>
+
+@push('scripts')
+    <script>
+        (function () {
+            const readout = document.getElementById('trend-hover-readout');
+            const toggleBtn = document.getElementById('btn-toggle-visibility');
+            if (!readout) return;
+
+            function updateReadout(bar) {
+                const label = bar.getAttribute('data-label') || '';
+                const formatted = bar.getAttribute('data-formatted') || 'Rp 0';
+                const nextText = label + ': ' + formatted;
+                readout.setAttribute('data-actual-val', nextText);
+                const isHidden = toggleBtn && toggleBtn.getAttribute('aria-pressed') === 'true';
+                readout.textContent = isHidden ? (readout.getAttribute('data-masked') || 'Rp •••') : nextText;
+            }
+
+            document.querySelectorAll('[data-trend-bar]').forEach(function (bar) {
+                bar.addEventListener('mouseenter', function () { updateReadout(bar); });
+                bar.addEventListener('focus', function () { updateReadout(bar); });
+                bar.addEventListener('click', function () { updateReadout(bar); });
+            });
+        })();
+    </script>
+@endpush

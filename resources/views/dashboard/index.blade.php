@@ -19,4 +19,6 @@
     </main>
 
     @include('dashboard.partials.program-stats')
+
+    @include('dashboard.partials.pendidikan-charts')
 @endsection

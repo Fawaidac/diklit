@@ -9,6 +9,7 @@ use App\Models\PenelitianRegistration;
 use App\Models\User;
 use App\Support\RegistrationStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class DashboardStatsTest extends TestCase
@@ -151,7 +152,11 @@ class DashboardStatsTest extends TestCase
         $response->assertSee('Rp 2.750.000');
         $response->assertSee('Rp 9.999.000');
         $response->assertSee('Dummy');
-        $response->assertSee('640');
+        $response->assertSee('9.444');
+        $response->assertSee('Mahasiswa Aktif');
+        $response->assertSee('KSM / STASE / LAB');
+        $response->assertSee('9.010');
+        $response->assertSee('744');
     }
 
     public function test_dashboard_can_filter_by_custom_date_range(): void
@@ -208,5 +213,70 @@ class DashboardStatsTest extends TestCase
         $yearResponse->assertViewHas('period', 'year');
         $yearResponse->assertViewHas('totalRevenue', 5700000);
         $yearResponse->assertSee('Rp 5.700.000');
+    }
+
+    public function test_dashboard_fetches_live_pendidikan_stats_from_soedik_connection(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        config([
+            'database.connections.soedik' => [
+                'enabled' => true,
+                'driver' => 'sqlite',
+                'database' => ':memory:',
+                'prefix' => '',
+            ],
+        ]);
+        DB::purge('soedik');
+
+        $soedik = DB::connection('soedik');
+        $soedik->statement('CREATE TABLE institusi (id INTEGER PRIMARY KEY, singkatan TEXT, nama TEXT)');
+        $soedik->statement('CREATE TABLE fakultas (id INTEGER PRIMARY KEY, institusi_id INTEGER, nama TEXT)');
+        $soedik->statement('CREATE TABLE biodata (nim TEXT PRIMARY KEY, fakultas_id INTEGER, pradik TEXT)');
+        $soedik->statement('CREATE TABLE pendataan (id INTEGER PRIMARY KEY, status TEXT, kuisioner TEXT)');
+        $soedik->statement('CREATE TABLE det_pendataan (id INTEGER PRIMARY KEY, pendataan_id INTEGER, nim TEXT, ksm TEXT)');
+        $soedik->statement('CREATE TABLE preyudisium (id INTEGER PRIMARY KEY, nim TEXT, ket TEXT)');
+
+        $soedik->table('institusi')->insert([
+            ['id' => 1, 'singkatan' => 'UNEJ', 'nama' => 'Universitas Jember'],
+            ['id' => 2, 'singkatan' => 'UDS', 'nama' => 'Universitas dr. Soebandi'],
+        ]);
+        $soedik->table('fakultas')->insert([
+            ['id' => 1, 'institusi_id' => 1, 'nama' => 'FK'],
+            ['id' => 2, 'institusi_id' => 2, 'nama' => 'FIKES'],
+        ]);
+        $soedik->table('biodata')->insert([
+            ['nim' => 'M01', 'fakultas_id' => 1, 'pradik' => 'N'],
+            ['nim' => 'M02', 'fakultas_id' => 1, 'pradik' => 'N'],
+            ['nim' => 'M03', 'fakultas_id' => 2, 'pradik' => 'N'],
+            ['nim' => 'M04', 'fakultas_id' => 2, 'pradik' => 'N'], // Excluded: preyudisium L
+        ]);
+        $soedik->table('preyudisium')->insert([
+            ['id' => 1, 'nim' => 'M04', 'ket' => 'L'],
+        ]);
+        $soedik->table('pendataan')->insert([
+            ['id' => 1, 'status' => 'disetujui', 'kuisioner' => ''],
+            ['id' => 2, 'status' => 'menunggu', 'kuisioner' => ''], // Excluded
+        ]);
+        $soedik->table('det_pendataan')->insert([
+            ['id' => 1, 'pendataan_id' => 1, 'nim' => 'M01', 'ksm' => 'ANES'],
+            ['id' => 2, 'pendataan_id' => 1, 'nim' => 'M02', 'ksm' => 'ANES'],
+            ['id' => 3, 'pendataan_id' => 1, 'nim' => 'M03', 'ksm' => 'FOR'],
+            ['id' => 4, 'pendataan_id' => 1, 'nim' => 'M04', 'ksm' => 'FOR'],
+            ['id' => 5, 'pendataan_id' => 2, 'nim' => 'M01', 'ksm' => 'BED'],
+        ]);
+
+        $response = $this->actingAs($admin)->get(route('dashboard'));
+
+        $response->assertOk();
+        $response->assertViewHas('pendidikanStats', fn (array $stats): bool => $stats['isLive'] === true
+            && $stats['totalMahasiswaAktif'] === 3
+            && $stats['instCount'] === 2
+            && $stats['ksmCount'] === 2
+            && $stats['totalKsmPenempatan'] === 4
+        );
+        $response->assertSee('Live · soedik');
+        $response->assertSee('Ins. UNEJ (2)');
+        $response->assertSee('KSM. ANES (2)');
     }
 }

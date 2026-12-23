@@ -126,27 +126,39 @@
     </div>
 
     <!-- Pagination Footer -->
-    <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-3 border-t border-light-outline-variant/40">
-        <div class="flex items-center gap-2">
-            <label for="table-per-page" class="font-body text-body-sm text-light-on-surface-variant">Tampilkan baris:</label>
-            <select id="table-per-page"
-                class="rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest px-3 py-1 text-body-sm text-light-on-surface focus:border-brand-pink focus:ring-brand-pink">
-                <option value="5">5</option>
-                <option value="8" selected>8</option>
-                <option value="12">12</option>
-            </select>
+    <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-4 border-t border-light-outline-variant/40">
+        <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">view_list</span>
+                <span>Tampilkan</span>
+            </span>
+            <div role="group" aria-label="Jumlah baris per halaman"
+                class="inline-flex items-center p-1 rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 gap-0.5">
+                @foreach ([5, 8, 12] as $rowSize)
+                    <button type="button" data-per-page-btn="{{ $rowSize }}"
+                        aria-pressed="{{ $rowSize === 8 ? 'true' : 'false' }}"
+                        class="min-w-[34px] h-7 px-2.5 rounded-md font-mono text-label-sm transition-all duration-state-change {{ $rowSize === 8 ? 'bg-light-primary-container text-white shadow-sm' : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest' }}">
+                        {{ $rowSize }}
+                    </button>
+                @endforeach
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline">baris</span>
         </div>
 
-        <div class="flex items-center gap-2">
-            <span id="pagination-info" class="font-body text-body-sm text-light-on-surface-variant tabular-nums mr-1"></span>
-            <button id="btn-prev-page" type="button" aria-label="Halaman sebelumnya"
-                class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface hover:bg-brand-pink-soft hover:text-light-primary disabled:opacity-35 disabled:pointer-events-none">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
-            </button>
-            <button id="btn-next-page" type="button" aria-label="Halaman berikutnya"
-                class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface hover:bg-brand-pink-soft hover:text-light-primary disabled:opacity-35 disabled:pointer-events-none">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
-            </button>
+        <div class="flex flex-wrap items-center gap-3">
+            <span id="pagination-info" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"></span>
+            <nav aria-label="Navigasi halaman tabel"
+                class="inline-flex items-center p-1 rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 gap-1">
+                <button id="btn-prev-page" type="button" aria-label="Halaman sebelumnya"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface hover:bg-light-surface-container-lowest hover:text-light-primary transition-colors disabled:opacity-35 disabled:pointer-events-none">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                </button>
+                <div id="pagination-pages" class="inline-flex items-center gap-1"></div>
+                <button id="btn-next-page" type="button" aria-label="Halaman berikutnya"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface hover:bg-light-surface-container-lowest hover:text-light-primary transition-colors disabled:opacity-35 disabled:pointer-events-none">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                </button>
+            </nav>
         </div>
     </footer>
 </section>

@@ -271,6 +271,130 @@
             });
 
             return updateSelectedUi;
+        },
+        renderDetailButton: function (index) {
+            return '<button type="button" data-detail-index="' + index + '" ' +
+                'class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-light-outline-variant/70 bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:bg-brand-pink-soft hover:text-light-primary hover:border-brand-pink-tint transition-colors">' +
+                    '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>' +
+                    '<span>Detail</span>' +
+                '</button>';
+        },
+        bindPagination: function (cfg) {
+            const pageInfoEl = document.getElementById('pagination-info');
+            const pagesEl = document.getElementById('pagination-pages');
+            const prevBtn = document.getElementById('btn-prev-page');
+            const nextBtn = document.getElementById('btn-next-page');
+            const perPageBtns = Array.from(document.querySelectorAll('button[data-per-page-btn]'));
+
+            function syncPerPageButtons() {
+                const activeSize = cfg.getPerPage();
+                perPageBtns.forEach(function (btn) {
+                    const size = parseInt(btn.getAttribute('data-per-page-btn'), 10);
+                    const isActive = size === activeSize;
+                    btn.setAttribute('aria-pressed', String(isActive));
+                    btn.className = 'min-w-[34px] h-7 px-2.5 rounded-md font-mono text-label-sm transition-all duration-state-change ' +
+                        (isActive
+                            ? 'bg-light-primary-container text-white shadow-sm'
+                            : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest');
+                });
+            }
+
+            perPageBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    cfg.setPerPage(parseInt(btn.getAttribute('data-per-page-btn'), 10) || 8);
+                    cfg.setCurrentPage(1);
+                    syncPerPageButtons();
+                    cfg.onRender();
+                });
+            });
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function () {
+                    const cur = cfg.getCurrentPage();
+                    if (cur > 1) {
+                        cfg.setCurrentPage(cur - 1);
+                        cfg.onRender();
+                    }
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () {
+                    const cur = cfg.getCurrentPage();
+                    const totalPages = Math.max(1, Math.ceil(cfg.getTotal() / cfg.getPerPage()));
+                    if (cur < totalPages) {
+                        cfg.setCurrentPage(cur + 1);
+                        cfg.onRender();
+                    }
+                });
+            }
+
+            if (pagesEl) {
+                pagesEl.addEventListener('click', function (e) {
+                    const btn = e.target.closest('button[data-page-num]');
+                    if (!btn) return;
+                    cfg.setCurrentPage(parseInt(btn.getAttribute('data-page-num'), 10) || 1);
+                    cfg.onRender();
+                });
+            }
+
+            function buildPageList(current, totalPages) {
+                if (totalPages <= 5) {
+                    return Array.from({ length: totalPages }, function (_, i) { return i + 1; });
+                }
+                const list = [1];
+                if (current > 3) list.push('...');
+                for (let p = Math.max(2, current - 1); p <= Math.min(totalPages - 1, current + 1); p++) {
+                    list.push(p);
+                }
+                if (current < totalPages - 2) list.push('...');
+                list.push(totalPages);
+                return list;
+            }
+
+            syncPerPageButtons();
+
+            return {
+                update: function () {
+                    const total = cfg.getTotal();
+                    const perPage = cfg.getPerPage();
+                    const totalPages = Math.max(1, Math.ceil(total / perPage));
+                    const current = Math.min(Math.max(1, cfg.getCurrentPage()), totalPages);
+                    const start = (current - 1) * perPage;
+                    const fromNum = total === 0 ? 0 : start + 1;
+                    const toNum = Math.min(start + perPage, total);
+
+                    if (pageInfoEl) {
+                        pageInfoEl.textContent = fromNum + '–' + toNum + ' dari ' + total + ' data';
+                    }
+                    if (prevBtn) prevBtn.disabled = current <= 1;
+                    if (nextBtn) nextBtn.disabled = current >= totalPages;
+
+                    if (pagesEl) {
+                        pagesEl.innerHTML = '';
+                        buildPageList(current, totalPages).forEach(function (item) {
+                            if (item === '...') {
+                                const span = document.createElement('span');
+                                span.className = 'px-1.5 font-mono text-label-sm text-light-on-surface-variant select-none';
+                                span.textContent = '…';
+                                pagesEl.appendChild(span);
+                                return;
+                            }
+                            const isCurrent = item === current;
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.setAttribute('data-page-num', String(item));
+                            btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
+                            btn.textContent = String(item);
+                            btn.className = 'min-w-[32px] h-8 px-2 rounded-md font-mono text-label-sm transition-colors ' +
+                                (isCurrent
+                                    ? 'bg-light-primary-container text-white shadow-sm'
+                                    : 'text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-primary');
+                            pagesEl.appendChild(btn);
+                        });
+                    }
+                },
+            };
         }
     };
 

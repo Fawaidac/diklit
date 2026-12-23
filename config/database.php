@@ -62,6 +62,27 @@ return [
             ]) : [],
         ],
 
+        'soedik' => [
+            'enabled' => env('SOEDIK_DB_ENABLED', true),
+            'driver' => 'mysql',
+            'host' => env('SOEDIK_DB_HOST', '192.168.200.77'),
+            'port' => env('SOEDIK_DB_PORT', '3306'),
+            'database' => env('SOEDIK_DB_DATABASE', 'soedik'),
+            'username' => env('SOEDIK_DB_USERNAME', 'root'),
+            'password' => env('SOEDIK_DB_PASSWORD', '123soebandi456'),
+            'unix_socket' => '',
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => false,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::ATTR_TIMEOUT => 3,
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
