@@ -11,6 +11,10 @@
             if (saved === 'dark' || (!saved && prefersDark)) {
                 document.documentElement.classList.add('dark');
             }
+            const allowedThemes = ['pink', 'green', 'burgundy'];
+            const savedColorTheme = localStorage.getItem('diklit_color_theme');
+            const colorTheme = allowedThemes.includes(savedColorTheme) ? savedColorTheme : 'pink';
+            document.documentElement.setAttribute('data-color-theme', colorTheme);
         } catch (e) {}
     })();
 </script>
@@ -33,24 +37,25 @@
         --color-primary: 159 61 82;
         --color-primary-container: 243 127 148;
         --color-on-primary-container: 109 23 46;
-        --color-secondary: 87 96 98;
-        --color-secondary-container: 219 228 230;
-        --color-on-secondary-container: 93 102 104;
+        --color-secondary: 112 96 86;
+        --color-secondary-container: 233 216 205;
+        --color-on-secondary-container: 107 90 79;
         --color-tertiary: 0 109 58;
         --color-error: 186 26 26;
         --color-error-container: 255 218 214;
         --color-on-error-container: 147 0 10;
         --color-background: 249 249 249;
-        --color-surface-low: 236 245 247;
-        --color-surface: 231 239 241;
-        --color-surface-high: 225 234 236;
+        --color-surface-low: 251 242 236;
+        --color-surface: 246 234 225;
+        --color-surface-high: 240 225 215;
+        --color-surface-dim: 226 207 194;
         --color-surface-lowest: 255 255 255;
         --color-on-surface: 21 29 31;
         --color-on-surface-variant: 85 66 68;
         --color-outline: 136 114 116;
         --color-outline-variant: 219 192 195;
         --color-inverse-surface: 41 50 52;
-        --color-inverse-on-surface: 233 242 244;
+        --color-inverse-on-surface: 249 240 234;
         --hatched-pink-bg: #FFECEE;
         --shadow-card: 0 2px 14px -2px rgba(159, 61, 82, 0.06), 0 1px 3px rgba(159, 61, 82, 0.03);
         --shadow-card-hover: 0 10px 26px -6px rgba(159, 61, 82, 0.11), 0 2px 8px rgba(159, 61, 82, 0.04);
@@ -87,6 +92,96 @@
         --shadow-card-hover: 0 12px 28px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(243, 127, 148, 0.22);
     }
 
+    /* Color Theme: Hijau (RSD dr. Soebandi Logo) */
+    html[data-color-theme="green"] {
+        --color-brand-pink: 22 163 74;
+        --color-brand-pink-soft: 233 247 236;
+        --color-brand-pink-tint: 200 235 207;
+        --color-primary: 20 108 46;
+        --color-primary-container: 22 163 74;
+        --color-on-primary-container: 12 71 30;
+        --color-secondary: 81 96 84;
+        --color-secondary-container: 213 223 208;
+        --color-on-secondary-container: 72 86 75;
+        --color-surface-low: 244 246 241;
+        --color-surface: 235 240 230;
+        --color-surface-high: 225 232 220;
+        --color-surface-dim: 202 212 198;
+        --color-on-surface-variant: 67 81 70;
+        --color-outline: 111 128 114;
+        --color-outline-variant: 194 209 196;
+        --color-inverse-on-surface: 238 245 236;
+        --hatched-pink-bg: #E9F7EC;
+        --shadow-card: 0 2px 14px -2px rgba(20, 108, 46, 0.07), 0 1px 3px rgba(20, 108, 46, 0.03);
+        --shadow-card-hover: 0 10px 26px -6px rgba(20, 108, 46, 0.13), 0 2px 8px rgba(20, 108, 46, 0.05);
+    }
+
+    html.dark[data-color-theme="green"] {
+        --color-brand-pink: 52 199 89;
+        --color-brand-pink-soft: 24 46 31;
+        --color-brand-pink-tint: 35 71 46;
+        --color-primary: 134 239 172;
+        --color-primary-container: 22 163 74;
+        --color-on-primary-container: 187 247 208;
+        --color-secondary: 186 202 189;
+        --color-secondary-container: 47 59 50;
+        --color-on-secondary-container: 196 209 199;
+        --color-surface-low: 27 35 30;
+        --color-surface: 23 30 26;
+        --color-surface-high: 38 48 41;
+        --color-on-surface-variant: 162 174 165;
+        --color-outline: 115 128 118;
+        --color-outline-variant: 50 62 54;
+        --hatched-pink-bg: #182E1F;
+        --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+        --shadow-card-hover: 0 12px 28px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(52, 199, 89, 0.28);
+    }
+
+    /* Color Theme: Burgundy & Cream */
+    html[data-color-theme="burgundy"] {
+        --color-brand-pink: 141 43 66;
+        --color-brand-pink-soft: 246 233 236;
+        --color-brand-pink-tint: 232 205 211;
+        --color-primary: 107 29 48;
+        --color-primary-container: 141 43 66;
+        --color-on-primary-container: 74 18 32;
+        --color-secondary: 111 96 88;
+        --color-secondary-container: 225 212 197;
+        --color-on-secondary-container: 92 78 71;
+        --color-surface-low: 249 244 236;
+        --color-surface: 242 234 224;
+        --color-surface-high: 234 224 212;
+        --color-surface-dim: 217 204 189;
+        --color-on-surface-variant: 88 68 71;
+        --color-outline: 138 114 118;
+        --color-outline-variant: 214 194 196;
+        --color-inverse-on-surface: 247 241 232;
+        --hatched-pink-bg: #F6E9EC;
+        --shadow-card: 0 2px 14px -2px rgba(107, 29, 48, 0.07), 0 1px 3px rgba(107, 29, 48, 0.03);
+        --shadow-card-hover: 0 10px 26px -6px rgba(107, 29, 48, 0.13), 0 2px 8px rgba(107, 29, 48, 0.05);
+    }
+
+    html.dark[data-color-theme="burgundy"] {
+        --color-brand-pink: 194 89 112;
+        --color-brand-pink-soft: 54 24 32;
+        --color-brand-pink-tint: 84 36 49;
+        --color-primary: 235 162 178;
+        --color-primary-container: 141 43 66;
+        --color-on-primary-container: 242 195 205;
+        --color-secondary: 204 194 187;
+        --color-secondary-container: 59 50 47;
+        --color-on-secondary-container: 212 203 197;
+        --color-surface-low: 34 29 30;
+        --color-surface: 29 25 26;
+        --color-surface-high: 46 39 41;
+        --color-on-surface-variant: 178 164 166;
+        --color-outline: 130 116 118;
+        --color-outline-variant: 62 50 53;
+        --hatched-pink-bg: #361820;
+        --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+        --shadow-card-hover: 0 12px 28px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(194, 89, 112, 0.28);
+    }
+
     .material-symbols-outlined,
     .material-symbols-rounded,
     .material-symbols-sharp,
@@ -108,18 +203,18 @@
 
     .bar-hatched-pink {
         background-image: repeating-linear-gradient(-45deg,
-                #F37F94,
-                #F37F94 4px,
+                rgb(var(--color-brand-pink)),
+                rgb(var(--color-brand-pink)) 4px,
                 var(--hatched-pink-bg) 4px,
                 var(--hatched-pink-bg) 7px);
     }
 
     .bar-hatched-neutral {
         background-image: repeating-linear-gradient(-45deg,
-                #E1EAEC,
-                #E1EAEC 4px,
-                #FFFFFF 4px,
-                #FFFFFF 7px);
+                rgb(var(--color-surface-high)),
+                rgb(var(--color-surface-high)) 4px,
+                rgb(var(--color-surface-lowest)) 4px,
+                rgb(var(--color-surface-lowest)) 7px);
     }
 
     @keyframes fadeSlideUp {

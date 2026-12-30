@@ -57,6 +57,36 @@
             });
         }
 
+        // Color theme switcher (Pink / Hijau / Burgundy)
+        const allowedColorThemes = ['pink', 'green', 'burgundy'];
+        const colorThemeOptions = document.querySelectorAll('[data-color-theme-option]');
+
+        function syncColorThemeUI() {
+            const current = document.documentElement.getAttribute('data-color-theme') || 'pink';
+            colorThemeOptions.forEach(function (opt) {
+                const isActive = opt.getAttribute('data-color-theme-option') === current;
+                opt.setAttribute('aria-checked', String(isActive));
+                opt.classList.toggle('bg-brand-pink-soft/60', isActive);
+                const check = opt.querySelector('[data-theme-check]');
+                if (check) check.classList.toggle('hidden', !isActive);
+            });
+        }
+
+        syncColorThemeUI();
+
+        colorThemeOptions.forEach(function (opt) {
+            opt.addEventListener('click', function () {
+                const chosen = opt.getAttribute('data-color-theme-option') || 'pink';
+                const nextTheme = allowedColorThemes.includes(chosen) ? chosen : 'pink';
+                document.documentElement.setAttribute('data-color-theme', nextTheme);
+                try {
+                    localStorage.setItem('diklit_color_theme', nextTheme);
+                } catch (e) {}
+                syncColorThemeUI();
+                closeAllDropdowns();
+            });
+        });
+
         // Revenue visibility & date-range filter toggle
         const btnToggle = document.getElementById('btn-toggle-visibility');
         const iconVis = document.getElementById('icon-visibility');

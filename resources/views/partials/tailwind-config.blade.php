@@ -29,7 +29,7 @@
                     'light-background': 'rgb(var(--color-background) / <alpha-value>)',
                     'light-on-background': 'rgb(var(--color-on-surface) / <alpha-value>)',
                     'light-surface': 'rgb(var(--color-background) / <alpha-value>)',
-                    'light-surface-dim': '#D3DCDE',
+                    'light-surface-dim': 'rgb(var(--color-surface-dim) / <alpha-value>)',
                     'light-surface-bright': 'rgb(var(--color-background) / <alpha-value>)',
                     'light-surface-container-lowest': 'rgb(var(--color-surface-lowest) / <alpha-value>)',
                     'light-surface-container-low': 'rgb(var(--color-surface-low) / <alpha-value>)',
