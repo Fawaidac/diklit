@@ -6,7 +6,7 @@
     <div class="w-full max-w-2xl mx-auto">
         <section class="animate-enter rounded-xl bg-light-surface-container-lowest shadow-card-hover overflow-hidden">
             <!-- Top Brand Banner -->
-            <header class="p-6 sm:p-8 text-white bg-gradient-to-br from-[#8A2440] via-[#AC3F5B] to-[#D4637F] dark:from-[#4C1223] dark:via-[#6F1E35] dark:to-[#993350] flex flex-col gap-4">
+            <header class="p-6 sm:p-8 text-white bg-brand-gradient flex flex-col gap-4">
                 <div class="flex items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-xl bg-white p-1.5 shadow-card flex items-center justify-center shrink-0">
@@ -229,7 +229,7 @@
                                 Tanda <span class="text-light-error">*</span> wajib diisi
                             </span>
                             <button type="submit"
-                                class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-[#8A2440] via-[#AC3F5B] to-[#D4637F] text-white font-label text-label-lg shadow-card transition-all duration-state-change hover:opacity-95 active:scale-[0.99]">
+                                class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-brand-gradient-r text-white font-label text-label-lg shadow-card transition-all duration-state-change hover:opacity-95 active:scale-[0.99]">
                                 <span>Kirim Pendaftaran</span>
                                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
                             </button>

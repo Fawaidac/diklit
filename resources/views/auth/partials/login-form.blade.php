@@ -72,7 +72,7 @@
 
             <!-- Submit Button -->
             <button type="submit"
-                class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-[#8A2440] via-[#AC3F5B] to-[#D4637F] text-white font-label text-label-lg shadow-card transition-all duration-state-change hover:opacity-95 active:scale-[0.99]">
+                class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-gradient-r text-white font-label text-label-lg shadow-card transition-all duration-state-change hover:opacity-95 active:scale-[0.99]">
                 <span>Masuk ke Dashboard</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </button>

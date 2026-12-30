@@ -1,5 +1,5 @@
 <!-- Left Brand Showcase Panel -->
-<div class="lg:col-span-6 relative p-8 sm:p-10 text-white flex flex-col justify-between gap-gutter-lg bg-gradient-to-br from-[#8A2440] via-[#AC3F5B] to-[#D4637F] dark:from-[#4C1223] dark:via-[#6F1E35] dark:to-[#993350]">
+<div class="lg:col-span-6 relative p-8 sm:p-10 text-white flex flex-col justify-between gap-gutter-lg bg-brand-gradient">
     <div class="flex flex-col gap-gutter-lg">
         <!-- Top System Pill -->
         <div>
