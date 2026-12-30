@@ -92,7 +92,7 @@
         --shadow-card-hover: 0 12px 28px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(243, 127, 148, 0.22);
     }
 
-    /* Color Theme: Hijau (RSD dr. Soebandi Logo) */
+    /* Color Theme: Emerald & Soft Sage */
     html[data-color-theme="green"] {
         --color-brand-pink: 22 163 74;
         --color-brand-pink-soft: 233 247 236;

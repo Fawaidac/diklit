@@ -39,7 +39,7 @@
                     </span>
                     <span class="flex flex-col min-w-0">
                         <span class="font-label text-label-md text-light-on-surface leading-tight">Hijau</span>
-                        <span class="font-body text-[11px] text-light-on-surface-variant leading-tight truncate">RSD dr. Soebandi</span>
+                        <span class="font-body text-[11px] text-light-on-surface-variant leading-tight truncate">Emerald &amp; Soft Sage</span>
                     </span>
                 </span>
                 <span data-theme-check class="material-symbols-outlined text-[18px] text-light-primary shrink-0 hidden">check</span>
